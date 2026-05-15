@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/laragon/www/NextJS/aster/build/cmake_install.cmake",
+		"C:/laragon/www/NextJS/aster/build/core/cmake_install.cmake",
+		"C:/laragon/www/NextJS/aster/build/modules/cmake_install.cmake",
+		"C:/laragon/www/NextJS/aster/build/apps/gui/cmake_install.cmake",
+		"C:/laragon/www/NextJS/aster/build/apps/service/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

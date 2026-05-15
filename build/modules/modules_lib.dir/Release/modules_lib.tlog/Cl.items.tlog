@@ -1,0 +1,9 @@
+C:\laragon\www\NextJS\aster\modules\monitor\MonitorManager.cpp;C:\laragon\www\NextJS\aster\build\modules\modules_lib.dir\Release\MonitorManager.obj
+C:\laragon\www\NextJS\aster\modules\input\InputManager.cpp;C:\laragon\www\NextJS\aster\build\modules\modules_lib.dir\Release\InputManager.obj
+C:\laragon\www\NextJS\aster\modules\input\InputRouter.cpp;C:\laragon\www\NextJS\aster\build\modules\modules_lib.dir\Release\InputRouter.obj
+C:\laragon\www\NextJS\aster\modules\cursor\CursorManager.cpp;C:\laragon\www\NextJS\aster\build\modules\modules_lib.dir\Release\CursorManager.obj
+C:\laragon\www\NextJS\aster\modules\session\SessionManager.cpp;C:\laragon\www\NextJS\aster\build\modules\modules_lib.dir\Release\SessionManager.obj
+C:\laragon\www\NextJS\aster\modules\session\DesktopManager.cpp;C:\laragon\www\NextJS\aster\build\modules\modules_lib.dir\Release\DesktopManager.obj
+C:\laragon\www\NextJS\aster\modules\audio\AudioManager.cpp;C:\laragon\www\NextJS\aster\build\modules\modules_lib.dir\Release\AudioManager.obj
+C:\laragon\www\NextJS\aster\modules\performance\PerformanceManager.cpp;C:\laragon\www\NextJS\aster\build\modules\modules_lib.dir\Release\PerformanceManager.obj
+C:\laragon\www\NextJS\aster\build\modules\modules_lib_autogen\mocs_compilation_Release.cpp;C:\laragon\www\NextJS\aster\build\modules\modules_lib.dir\Release\mocs_compilation_Release.obj

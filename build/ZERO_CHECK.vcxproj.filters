@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\laragon\www\NextJS\aster\build\CMakeFiles\1654dcd40831b9482be761209edfdfc3\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{FF8142E6-C8BB-33BC-BECC-E51F81DA9BED}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

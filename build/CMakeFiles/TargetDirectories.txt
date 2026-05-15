@@ -1,0 +1,7 @@
+C:/laragon/www/NextJS/aster/build/CMakeFiles/ALL_BUILD.dir
+C:/laragon/www/NextJS/aster/build/CMakeFiles/ZERO_CHECK.dir
+C:/laragon/www/NextJS/aster/build/core/CMakeFiles/core_lib.dir
+C:/laragon/www/NextJS/aster/build/modules/CMakeFiles/modules_lib.dir
+C:/laragon/www/NextJS/aster/build/apps/gui/CMakeFiles/multiseat_gui.dir
+C:/laragon/www/NextJS/aster/build/apps/gui/CMakeFiles/ALL_BUILD.dir
+C:/laragon/www/NextJS/aster/build/apps/service/CMakeFiles/multiseat_service.dir

@@ -1,0 +1,10 @@
+^C:\LARAGON\WWW\NEXTJS\ASTER\BUILD\CMAKEFILES\1654DCD40831B9482BE761209EDFDFC3\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/laragon/www/NextJS/aster -BC:/laragon/www/NextJS/aster/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/laragon/www/NextJS/aster/build/MultiseatProject.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
