@@ -436,6 +436,21 @@ private:
     void reL() { QList<DeviceWidget*> ws; for(int i=0; i<m_inv->count(); ++i){ auto* w=qobject_cast<DeviceWidget*>(m_inv->itemAt(i)->widget()); if(w) ws.append(w); } for(auto* w:ws) m_inv->removeWidget(w); for(int i=0; i<ws.size(); ++i) m_inv->addWidget(ws[i], i/2, i%2); }
     void onReset() { if(QMessageBox::question(this, "Reset", "Clear all?")==QMessageBox::Yes) for(auto* z:m_zs) z->clearAll(); }
     void onApp() { save(); rest(); QMessageBox::information(this, "Berhasil", "Pengaturan berhasil diterapkan dan Service dijalankan ulang!"); }
+    void save() {
+        QJsonObject r; QJsonArray zs; 
+        for(int i = 0; i < m_zs.size(); ++i) { 
+            auto* z = m_zs[i];
+            QJsonObject o; o["title"]=z->title(); o["devices"]=z->devices(); zs.append(o); 
+            
+            // Phase 3: Update Audio Mapping
+            QJsonArray devs = z->devices();
+            for (auto v : devs) {
+                QString dp = v.toObject()["path"].toString();
+                if (m_devs.contains(dp) && m_devs[dp]->type() == "Audio") {
+                    ms_audio::AudioManager::getInstance().assignDeviceToWorkstation(i + 1, dp.toStdWString());
+                }
+            }
+        } 
         r["workstations"]=zs; 
         QFile f(QApplication::applicationDirPath()+"/config.json"); 
         if(f.open(QIODevice::WriteOnly)) f.write(QJsonDocument(r).toJson()); 
