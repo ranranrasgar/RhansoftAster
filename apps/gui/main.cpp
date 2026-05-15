@@ -436,22 +436,26 @@ private:
     void reL() { QList<DeviceWidget*> ws; for(int i=0; i<m_inv->count(); ++i){ auto* w=qobject_cast<DeviceWidget*>(m_inv->itemAt(i)->widget()); if(w) ws.append(w); } for(auto* w:ws) m_inv->removeWidget(w); for(int i=0; i<ws.size(); ++i) m_inv->addWidget(ws[i], i/2, i%2); }
     void onReset() { if(QMessageBox::question(this, "Reset", "Clear all?")==QMessageBox::Yes) for(auto* z:m_zs) z->clearAll(); }
     void onApp() { save(); rest(); QMessageBox::information(this, "Berhasil", "Pengaturan berhasil diterapkan dan Service dijalankan ulang!"); }
-    void save() {
-        QJsonObject r; QJsonArray zs; 
-        for(int i = 0; i < m_zs.size(); ++i) { 
-            auto* z = m_zs[i];
-            QJsonObject o; o["title"]=z->title(); o["devices"]=z->devices(); zs.append(o); 
-            
-            // Phase 3: Update Audio Mapping
-            QJsonArray devs = z->devices();
-            for (auto v : devs) {
-                QString dp = v.toObject()["path"].toString();
-                if (m_devs.contains(dp) && m_devs[dp]->type() == "Audio") {
-                    ms_audio::AudioManager::getInstance().assignDeviceToWorkstation(i + 1, dp.toStdWString());
-                }
-            }
+        r["workstations"]=zs; 
+        QFile f(QApplication::applicationDirPath()+"/config.json"); 
+        if(f.open(QIODevice::WriteOnly)) f.write(QJsonDocument(r).toJson()); 
+        
+        // Register for Auto-Start
+        HKEY k; 
+        if(RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_SET_VALUE, &k)==ERROR_SUCCESS) { 
+            // 1. Service (Engine)
+            QString sP = QDir::toNativeSeparators(QApplication::applicationDirPath() + "/multiseat_service.exe"); 
+            std::string p = sP.toStdString(); 
+            RegSetValueExA(k, "RyzeR", 0, REG_SZ, (const BYTE*)p.c_str(), static_cast<DWORD>(p.length() + 1)); 
+
+            // 2. GUI (Management - Start to Tray)
+            QString gP = QDir::toNativeSeparators(QApplication::applicationDirPath() + "/multiseat_gui.exe") + " --tray";
+            std::string gpStr = gP.toStdString();
+            RegSetValueExA(k, "RyzeR_GUI", 0, REG_SZ, (const BYTE*)gpStr.c_str(), static_cast<DWORD>(gpStr.length() + 1));
+
+            RegCloseKey(k); 
         } 
-        r["workstations"]=zs; QFile f(QApplication::applicationDirPath()+"/config.json"); if(f.open(QIODevice::WriteOnly)) f.write(QJsonDocument(r).toJson()); HKEY k; if(RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_SET_VALUE, &k)==ERROR_SUCCESS) { QString sP = QDir::toNativeSeparators(QApplication::applicationDirPath() + "/multiseat_service.exe"); std::string p = sP.toStdString(); RegSetValueExA(k, "RyzeR", 0, REG_SZ, (const BYTE*)p.c_str(), static_cast<DWORD>(p.length() + 1)); RegCloseKey(k); } }
+    }
     void load() { QFile f(QApplication::applicationDirPath()+"/config.json"); if(!f.exists()||!f.open(QIODevice::ReadOnly)) return; QJsonArray zs = QJsonDocument::fromJson(f.readAll()).object()["workstations"].toArray(); for(int i=0; i<zs.size(); ++i) { if(i>=m_zs.size()) addWS(); for(auto d : zs[i].toObject()["devices"].toArray()) onDrop(d.toObject()["path"].toString(), m_zs[i]); } }
     void rest() { QProcess::execute("taskkill /F /IM multiseat_service.exe"); QTimer::singleShot(850, this, [this](){ QString p=QApplication::applicationDirPath()+"/multiseat_service.exe"; if(QFile::exists(p)) QProcess::startDetached(p); m_con->append("[SYSTEM] Service Reloaded."); }); }
     bool nativeEvent(const QByteArray&, void* msg, qintptr*) override { 
@@ -482,6 +486,12 @@ private:
 };
 int main(int argc, char *argv[]) { 
     QApplication a(argc, argv); 
+    
+    bool startInTray = false;
+    for (int i = 1; i < argc; ++i) {
+        if (QString(argv[i]) == "--tray") startInTray = true;
+    }
+
     HANDLE hMutex = CreateMutexA(NULL, FALSE, "RyzeRMultiSeatGUI_Mutex");
     if (GetLastError() == ERROR_ALREADY_EXISTS) {
         HWND hWnd = FindWindowA(NULL, "RyzeR MultiSeat");
@@ -492,7 +502,10 @@ int main(int argc, char *argv[]) {
         CloseHandle(hMutex);
         return 0;
     }
-    MainWindow w; w.show(); 
+    MainWindow w; 
+    if (!startInTray) {
+        w.show(); 
+    }
     int ret = a.exec(); 
     CloseHandle(hMutex);
     return ret;
