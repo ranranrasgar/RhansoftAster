@@ -3,6 +3,7 @@
 #endif
 #include <windows.h>
 #include <psapi.h>
+#include <TlHelp32.h>
 
 #include <QtWidgets/QApplication>
 #include <QtCore/QFile>
@@ -88,36 +89,56 @@ class DeviceWidget : public QFrame {
     Q_OBJECT
 public:
     DeviceWidget(const QString& name, const QString& type, HANDLE handle = nullptr, const QString& path = "", QWidget* parent = nullptr)
-        : QFrame(parent), m_name(name), m_type(type), m_handle(handle), m_path(path), m_inWorkstation(false) {
+        : QFrame(parent), m_name(name), m_type(type), m_handle(handle), m_path(path), m_inWorkstation(false), m_blinkVal(50), m_blinkDir(10) {
         setFixedSize(95, 85); auto* l = new QVBoxLayout(this); l->setContentsMargins(5, 5, 5, 5); l->setSpacing(2);
         QString icon = (type=="Monitor")?"🖥️":(type=="Keyboard")?"⌨️":(type=="Mouse")?"🖱️":(type=="Audio")?"🔊":"🎙️";
         m_iconLabel = new QLabel(icon, this); m_iconLabel->setAlignment(Qt::AlignCenter); m_iconLabel->setStyleSheet("font-size: 24px; background: transparent;"); l->addWidget(m_iconLabel);
         m_nameLabel = new QLabel(name, this); m_nameLabel->setAlignment(Qt::AlignCenter); m_nameLabel->setStyleSheet("font-size: 8px; color: #aaa; background: transparent;"); m_nameLabel->setWordWrap(true); l->addWidget(m_nameLabel);
-        m_btnRem = new QPushButton("✕", this); m_btnRem->setFixedSize(16, 16); m_btnRem->setStyleSheet("background: #c62828; color: white; border: none; font-weight: bold; font-size: 8px;"); m_btnRem->move(75, 4); m_btnRem->hide();
-        connect(m_btnRem, &QPushButton::clicked, this, &DeviceWidget::requestRemoval); resetStyle();
+        m_btnRem = new QPushButton("✕", this); m_btnRem->setFixedSize(16, 16); m_btnRem->hide();
+        connect(m_btnRem, &QPushButton::clicked, this, &DeviceWidget::requestRemoval);
+        m_statusLabel = new QLabel(this); m_statusLabel->setFixedSize(6, 6); m_statusLabel->setStyleSheet("background-color: rgb(0, 230, 118); border-radius: 3px;"); m_statusLabel->hide();
+        m_blinkTimer = new QTimer(this); connect(m_blinkTimer, &QTimer::timeout, [this](){ 
+            if(m_inWorkstation) {
+                m_blinkVal += m_blinkDir;
+                if (m_blinkVal > 230) { m_blinkVal = 230; m_blinkDir = -10; }
+                else if (m_blinkVal < 50) { m_blinkVal = 50; m_blinkDir = 10; }
+                m_statusLabel->setStyleSheet(QString("background-color: rgb(0, %1, %2); border-radius: 3px;").arg(m_blinkVal).arg(m_blinkVal/2));
+            }
+        });
+        resetStyle();
     }
     void setInWorkstation(bool inWS) {
         m_inWorkstation = inWS; auto* l = qobject_cast<QVBoxLayout*>(layout());
         if (inWS) {
             setFixedSize(280, 38); if(l) l->setDirection(QBoxLayout::LeftToRight);
-            m_iconLabel->setStyleSheet("font-size: 16px; background: transparent;"); m_nameLabel->setStyleSheet("font-size: 10px; color: white; font-weight: bold; background: transparent;");
-            m_btnRem->show(); setStyleSheet("DeviceWidget { background: #263238; border: 1px solid #455a64; }");
+            m_iconLabel->setFixedSize(25, 28);
+            m_iconLabel->setStyleSheet("font-size: 16px; background: transparent;"); 
+            m_nameLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+            m_nameLabel->setStyleSheet("font-size: 10px; color: white; font-weight: bold; background: transparent; padding-left: 20px;");
+            m_btnRem->setStyleSheet("QPushButton { background: transparent; color: #555; border: none; font-weight: bold; font-size: 14px; } QPushButton:hover { color: #ff1744; }");
+            m_btnRem->move(36, 11); m_btnRem->show();
+            m_statusLabel->move(26, 6); m_statusLabel->show(); m_blinkTimer->start(40);
+            setStyleSheet("DeviceWidget { background: #1a1a1a; border: 1px solid #333; } DeviceWidget:hover { background: #222; }");
         } else {
             setFixedSize(95, 85); if(l) l->setDirection(QBoxLayout::TopToBottom);
-            m_iconLabel->setStyleSheet("font-size: 24px; background: transparent;"); m_nameLabel->setStyleSheet("font-size: 8px; color: #aaa; background: transparent;");
-            m_btnRem->hide(); resetStyle();
+            m_iconLabel->setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX); m_iconLabel->setMinimumSize(0,0);
+            m_iconLabel->setStyleSheet("font-size: 24px; background: transparent;"); 
+            m_nameLabel->setAlignment(Qt::AlignCenter);
+            m_nameLabel->setStyleSheet("font-size: 8px; color: #aaa; background: transparent; padding-left: 0px;");
+            m_btnRem->hide(); m_statusLabel->hide(); m_blinkTimer->stop(); resetStyle();
         }
     }
     void highlight() { setStyleSheet("DeviceWidget { background: #1b5e20; border: 2px solid #4caf50; }"); QTimer::singleShot(250, this, [this]() { if(m_inWorkstation) setInWorkstation(true); else resetStyle(); }); }
     void resetStyle() { setStyleSheet("DeviceWidget { background: #181818; border: 1px solid #333; } DeviceWidget:hover { border: 1px solid #ff1744; background: #222; }"); }
     QString devicePath() const { return m_path; }
+    QString type() const { return m_type; }
     HANDLE handle() const { return m_handle; }
 signals:
     void requestRemoval();
 protected:
     void mousePressEvent(QMouseEvent *e) override { if (e->button() == Qt::LeftButton && !m_inWorkstation) { auto* m = new QMimeData; m->setText(m_path); auto* d = new QDrag(this); d->setMimeData(m); d->setPixmap(grab()); d->setHotSpot(QPoint(47, 42)); d->exec(Qt::MoveAction); } }
 private:
-    QString m_name, m_type, m_path; HANDLE m_handle; QLabel *m_iconLabel, *m_nameLabel; QPushButton *m_btnRem; bool m_inWorkstation;
+    QString m_name, m_type, m_path; HANDLE m_handle; QLabel *m_iconLabel, *m_nameLabel, *m_statusLabel; QPushButton *m_btnRem; bool m_inWorkstation; QTimer* m_blinkTimer; int m_blinkVal, m_blinkDir;
 };
 
 class WorkstationZone : public QGroupBox {
@@ -147,7 +168,7 @@ class MainWindow : public QMainWindow {
     Q_OBJECT
 public:
     MainWindow(QWidget *p = nullptr) : QMainWindow(p) {
-        setWindowTitle("Rhansoft MultiSeat Professional"); setMinimumSize(1280, 850);
+        setWindowTitle("RyzeR MultiSeat"); setMinimumSize(1280, 850);
         QIcon appIcon(QApplication::applicationDirPath() + "/logo-rhansoft.png"); setWindowIcon(appIcon);
         setStyleSheet("background-color: #080808; color: #eee; font-family: 'Segoe UI';");
         setupTray(appIcon);
@@ -155,7 +176,7 @@ public:
         auto* header = new QFrame(this); header->setFixedHeight(70); header->setStyleSheet("background: #111; border-bottom: 1px solid #222;");
         auto* hL = new QHBoxLayout(header); hL->setContentsMargins(25, 0, 25, 0);
         auto* logoImg = new QLabel(this); if(!appIcon.isNull()) { logoImg->setPixmap(appIcon.pixmap(40, 40)); hL->addWidget(logoImg); hL->addSpacing(10); }
-        auto* logo = new QLabel("RHANSOFT PRO", this); logo->setStyleSheet("font-size: 20px; font-weight: 900; color: white;");
+        auto* logo = new QLabel("RYZER PRO", this); logo->setStyleSheet("font-size: 20px; font-weight: 900; color: white;");
         auto* b = new QLabel("LICENSED", this); b->setStyleSheet("background: #1b5e20; color: white; padding: 2px 8px; font-size: 10px; font-weight: bold;");
         hL->addWidget(logo); hL->addWidget(b); hL->addStretch();
         auto* helpB = new QPushButton("HELP & DOCS", this); helpB->setStyleSheet("background: transparent; color: #555; border: 1px solid #333; padding: 5px 15px; font-size: 10px; font-weight: bold;");
@@ -172,6 +193,7 @@ public:
         ms_input::InputManager::registerDevices((HWND)winId());
         auto* tm = new QTimer(this); connect(tm, &QTimer::timeout, this, &MainWindow::updateStats); tm->start(1000);
         auto* logT = new QTimer(this); connect(logT, &QTimer::timeout, this, &MainWindow::syncLogs); logT->start(2000);
+        checkService();
     }
 protected:
     void closeEvent(QCloseEvent *event) override { if (m_trayIcon && m_trayIcon->isVisible()) { hide(); event->ignore(); } }
@@ -179,6 +201,30 @@ private:
     QTabWidget* m_t; QGridLayout* m_inv; QHBoxLayout* m_wsL; QTextEdit* m_con, *m_logView; GraphWidget *m_cpu, *m_ram; QLabel *m_spec, *m_cap;
     QMap<QString, DeviceWidget*> m_devs; QMap<HANDLE, DeviceWidget*> m_hMap; QList<WorkstationZone*> m_zs;
     QSystemTrayIcon* m_trayIcon = nullptr;
+    void checkService() {
+        bool running = false;
+        HANDLE hSnapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+        if (hSnapshot != INVALID_HANDLE_VALUE) {
+            PROCESSENTRY32W pe32;
+            pe32.dwSize = sizeof(PROCESSENTRY32W);
+            if (Process32FirstW(hSnapshot, &pe32)) {
+                do {
+                    if (QString::fromWCharArray(pe32.szExeFile).compare("multiseat_service.exe", Qt::CaseInsensitive) == 0) {
+                        running = true; break;
+                    }
+                } while (Process32NextW(hSnapshot, &pe32));
+            }
+            CloseHandle(hSnapshot);
+        }
+        if (!running) {
+            int ret = QMessageBox::warning(this, "Service Belum Berjalan", "Service utama (multiseat_service.exe) belum berjalan!\n\nAplikasi tidak akan berfungsi normal tanpa service ini.\nApakah Anda ingin menjalankannya sekarang?", QMessageBox::Yes | QMessageBox::No);
+            if (ret == QMessageBox::Yes) {
+                QString p = QApplication::applicationDirPath() + "/multiseat_service.exe";
+                if (QFile::exists(p)) { QProcess::startDetached(p, QStringList() << "--console"); m_con->append("[SYSTEM] Service started by GUI."); }
+                else QMessageBox::critical(this, "Error", "multiseat_service.exe tidak ditemukan di:\n" + QApplication::applicationDirPath());
+            }
+        }
+    }
     void setupTray(const QIcon& icon) {
         if (!QSystemTrayIcon::isSystemTrayAvailable()) return;
         m_trayIcon = new QSystemTrayIcon(this); m_trayIcon->setIcon(icon);
@@ -216,7 +262,7 @@ private:
     void showHelp() {
         auto* d = new QDialog(this); d->setWindowTitle("Help"); d->setMinimumSize(600, 500); d->setStyleSheet("background: #111; color: #ccc;");
         auto* v = new QVBoxLayout(d); auto* t = new QTextEdit(d); t->setReadOnly(true); t->setStyleSheet("background: #080808; color: #bbb;");
-        t->setHtml("<h3>RHANSOFT PRO</h3><p>Mapping hardware via drag-and-drop. View system status in Logs tab.</p>");
+        t->setHtml("<h3>RYZER PRO</h3><p>Mapping hardware via drag-and-drop. View system status in Logs tab.</p>");
         v->addWidget(t); auto* cl = new QPushButton("CLOSE", d); connect(cl, &QPushButton::clicked, d, &QDialog::accept); v->addWidget(cl); d->exec();
     }
     void setupDash() {
@@ -233,12 +279,41 @@ private:
     void setupVis() {
         auto* w = new QWidget(); auto* h = new QHBoxLayout(w); h->setContentsMargins(20,20,20,20); h->setSpacing(20);
         auto* sBox = new QGroupBox("Inventory", w); sBox->setFixedWidth(240); sBox->setStyleSheet("QGroupBox { border: 1px solid #222; margin-top: 15px; padding-top: 10px; font-weight: bold; }");
-        auto* sc = new QScrollArea(sBox); sc->setWidgetResizable(true); sc->setStyleSheet("background: transparent; border: none;");
+        auto* sc = new QScrollArea(sBox); sc->setWidgetResizable(true); sc->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff); sc->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff); sc->setStyleSheet("background: transparent; border: none;");
         auto* c = new QWidget(); m_inv = new QGridLayout(c); m_inv->setSpacing(5); refreshInv(); sc->setWidget(c); auto* sL = new QVBoxLayout(sBox); sL->addWidget(sc); h->addWidget(sBox);
-        auto* vC = new QVBoxLayout(); auto* wsH = new QHBoxLayout(); auto* wsT = new QLabel("Workstation Zones", w); wsT->setStyleSheet("font-weight: bold; font-size: 14px; color: #ff1744;"); auto* aW = new QPushButton("+ ADD WS", w); aW->setFixedSize(100, 30); aW->setStyleSheet("background: #2e7d32; color: white; font-weight: bold; border-radius: 2px;"); connect(aW, &QPushButton::clicked, this, &MainWindow::addWS); wsH->addWidget(wsT); wsH->addStretch(); wsH->addWidget(aW); vC->addLayout(wsH);
+        auto* vC = new QVBoxLayout(); auto* wsH = new QHBoxLayout(); auto* wsT = new QLabel("Workstation Zones", w); wsT->setStyleSheet("font-weight: bold; font-size: 14px; color: #ff1744;"); auto* aW = new QPushButton("+ ADD WS", w); aW->setFixedSize(100, 30); aW->setStyleSheet("background: #2e7d32; color: white; font-weight: bold; border-radius: 2px;"); connect(aW, &QPushButton::clicked, this, &MainWindow::addWS); auto* autoB = new QPushButton("AUTO SETTING", w); autoB->setFixedSize(120, 30); autoB->setStyleSheet("background: #0288d1; color: white; font-weight: bold; border-radius: 2px;"); connect(autoB, &QPushButton::clicked, this, &MainWindow::autoSet); wsH->addWidget(wsT); wsH->addStretch(); wsH->addWidget(autoB); wsH->addSpacing(10); wsH->addWidget(aW); vC->addLayout(wsH);
         auto* wsSc = new QScrollArea(w); wsSc->setWidgetResizable(true); wsSc->setStyleSheet("background: transparent; border: none;"); auto* wsC = new QWidget(); m_wsL = new QHBoxLayout(wsC); m_wsL->setSpacing(20); addWS(); addWS(); wsSc->setWidget(wsC); vC->addWidget(wsSc);
         auto* act = new QHBoxLayout(); auto* rB = new QPushButton("RESET", w); rB->setFixedSize(120, 50); rB->setStyleSheet("background: #111; color: #ff1744; font-weight: bold; border: 1px solid #333;"); connect(rB, &QPushButton::clicked, this, &MainWindow::onReset); act->addWidget(rB);
-        auto* aB = new QPushButton("DEPLOY CONFIG", w); aB->setFixedHeight(50); aB->setStyleSheet("background: #ff1744; color: white; font-weight: bold;"); connect(aB, &QPushButton::clicked, this, &MainWindow::onApp); act->addWidget(aB, 1); vC->addLayout(act); h->addLayout(vC, 1); m_t->addTab(w, "Mapping");
+        auto* aB = new QPushButton("TERAPKAN PENGATURAN", w); aB->setFixedHeight(50); aB->setStyleSheet("background: #ff1744; color: white; font-weight: bold;"); connect(aB, &QPushButton::clicked, this, &MainWindow::onApp); act->addWidget(aB, 1); vC->addLayout(act); h->addLayout(vC, 1); m_t->addTab(w, "Mapping");
+    }
+    void autoSet() {
+        QList<QString> mons, keys, mices, audios, mics;
+        for(int i=0; i<m_inv->count(); ++i) {
+            auto* w = qobject_cast<DeviceWidget*>(m_inv->itemAt(i)->widget());
+            if (w) {
+                if (w->type() == "Monitor") mons.append(w->devicePath());
+                else if (w->type() == "Keyboard") keys.append(w->devicePath());
+                else if (w->type() == "Mouse") mices.append(w->devicePath());
+                else if (w->type() == "Audio") audios.append(w->devicePath());
+                else if (w->type() == "Mic") mics.append(w->devicePath());
+            }
+        }
+        for(auto* z : m_zs) {
+            bool hMon=false, hKey=false, hMouse=false, hAudio=false, hMic=false;
+            QJsonArray devs = z->devices();
+            for(auto v : devs) {
+                QString dp = v.toObject()["path"].toString();
+                if(m_devs.contains(dp)) {
+                    QString t = m_devs[dp]->type();
+                    if(t == "Monitor") hMon=true; else if(t == "Keyboard") hKey=true; else if(t == "Mouse") hMouse=true; else if(t == "Audio") hAudio=true; else if(t == "Mic") hMic=true;
+                }
+            }
+            if (!hMon && !mons.isEmpty()) onDrop(mons.takeFirst(), z);
+            if (!hKey && !keys.isEmpty()) onDrop(keys.takeFirst(), z);
+            if (!hMouse && !mices.isEmpty()) onDrop(mices.takeFirst(), z);
+            if (!hAudio && !audios.isEmpty()) onDrop(audios.takeFirst(), z);
+            if (!hMic && !mics.isEmpty()) onDrop(mics.takeFirst(), z);
+        }
     }
     void refreshInv() { 
         int monCount = 1;
@@ -266,11 +341,27 @@ private:
     void onRel(DeviceWidget* d) { d->setInWorkstation(false); m_inv->addWidget(d); reL(); }
     void reL() { QList<DeviceWidget*> ws; for(int i=0; i<m_inv->count(); ++i){ auto* w=qobject_cast<DeviceWidget*>(m_inv->itemAt(i)->widget()); if(w) ws.append(w); } for(auto* w:ws) m_inv->removeWidget(w); for(int i=0; i<ws.size(); ++i) m_inv->addWidget(ws[i], i/2, i%2); }
     void onReset() { if(QMessageBox::question(this, "Reset", "Clear all?")==QMessageBox::Yes) for(auto* z:m_zs) z->clearAll(); }
-    void onApp() { save(); rest(); QMessageBox::information(this, "Success", "Deployed!"); }
-    void save() { QJsonObject r; QJsonArray zs; for(auto* z:m_zs) { QJsonObject o; o["title"]=z->title(); o["devices"]=z->devices(); zs.append(o); } r["workstations"]=zs; QFile f(QApplication::applicationDirPath()+"/config.json"); if(f.open(QIODevice::WriteOnly)) f.write(QJsonDocument(r).toJson()); HKEY k; if(RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_SET_VALUE, &k)==ERROR_SUCCESS) { QString sP = QDir::toNativeSeparators(QApplication::applicationDirPath() + "/multiseat_service.exe"); std::string p = sP.toStdString(); RegSetValueExA(k, "RhansoftMS", 0, REG_SZ, (const BYTE*)p.c_str(), static_cast<DWORD>(p.length() + 1)); RegCloseKey(k); } }
+    void onApp() { save(); rest(); QMessageBox::information(this, "Berhasil", "Pengaturan berhasil diterapkan dan Service dijalankan ulang!"); }
+    void save() { QJsonObject r; QJsonArray zs; for(auto* z:m_zs) { QJsonObject o; o["title"]=z->title(); o["devices"]=z->devices(); zs.append(o); } r["workstations"]=zs; QFile f(QApplication::applicationDirPath()+"/config.json"); if(f.open(QIODevice::WriteOnly)) f.write(QJsonDocument(r).toJson()); HKEY k; if(RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_SET_VALUE, &k)==ERROR_SUCCESS) { QString sP = QDir::toNativeSeparators(QApplication::applicationDirPath() + "/multiseat_service.exe"); std::string p = sP.toStdString(); RegSetValueExA(k, "RyzeR", 0, REG_SZ, (const BYTE*)p.c_str(), static_cast<DWORD>(p.length() + 1)); RegCloseKey(k); } }
     void load() { QFile f(QApplication::applicationDirPath()+"/config.json"); if(!f.exists()||!f.open(QIODevice::ReadOnly)) return; QJsonArray zs = QJsonDocument::fromJson(f.readAll()).object()["workstations"].toArray(); for(int i=0; i<zs.size(); ++i) { if(i>=m_zs.size()) addWS(); for(auto d : zs[i].toObject()["devices"].toArray()) onDrop(d.toObject()["path"].toString(), m_zs[i]); } }
     void rest() { QProcess::execute("taskkill /F /IM multiseat_service.exe"); QTimer::singleShot(850, this, [this](){ QString p=QApplication::applicationDirPath()+"/multiseat_service.exe"; if(QFile::exists(p)) QProcess::startDetached(p); m_con->append("[SYSTEM] Service Reloaded."); }); }
     bool nativeEvent(const QByteArray&, void* msg, qintptr*) override { MSG* m = static_cast<MSG*>(msg); if(m->message == WM_INPUT) { RAWINPUT ri; UINT s = sizeof(ri); if(GetRawInputData((HRAWINPUT)m->lParam, RID_INPUT, &ri, &s, sizeof(RAWINPUTHEADER)) != (UINT)-1) { bool isClick = (ri.header.dwType == RIM_TYPEMOUSE && ri.data.mouse.usButtonFlags != 0); bool isKey = (ri.header.dwType == RIM_TYPEKEYBOARD); if (isClick || isKey) { HANDLE h = ri.header.hDevice; if(m_hMap.contains(h)) m_hMap[h]->highlight(); m_con->append(QString("[%1] Action on HW: 0x%2").arg(QTime::currentTime().toString("ss.zzz"), QString::number((quint64)h, 16))); } } } return false; }
 };
-int main(int argc, char *argv[]) { QApplication a(argc, argv); MainWindow w; w.show(); return a.exec(); }
+int main(int argc, char *argv[]) { 
+    QApplication a(argc, argv); 
+    HANDLE hMutex = CreateMutexA(NULL, FALSE, "RyzeRMultiSeatGUI_Mutex");
+    if (GetLastError() == ERROR_ALREADY_EXISTS) {
+        HWND hWnd = FindWindowA(NULL, "RyzeR MultiSeat");
+        if (hWnd) {
+            ShowWindow(hWnd, SW_RESTORE);
+            SetForegroundWindow(hWnd);
+        }
+        CloseHandle(hMutex);
+        return 0;
+    }
+    MainWindow w; w.show(); 
+    int ret = a.exec(); 
+    CloseHandle(hMutex);
+    return ret;
+}
 #include "main.moc"
