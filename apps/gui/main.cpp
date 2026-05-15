@@ -22,6 +22,7 @@
 #include <QtCore/QDir>
 #include <QtCore/QTextStream>
 #include <QtGui/QDrag>
+#include <QtCore/QElapsedTimer>
 #include <QtGui/QIcon>
 #include <QtGui/QMouseEvent>
 #include <QtGui/QPixmap>
@@ -47,15 +48,18 @@
 #include <QtWidgets/QDialog>
 #include <QtWidgets/QSystemTrayIcon>
 #include <QtWidgets/QMenu>
+#include <QtWidgets/QFileDialog>
 
 #include "../../modules/audio/AudioManager.h"
 #include "../../modules/input/InputManager.h"
 #include "../../modules/monitor/MonitorManager.h"
+#include "../../modules/session/SessionManager.h"
 
 using namespace Qt;
 namespace ms_input = multiseat::modules::input;
 namespace ms_monitor = multiseat::modules::monitor;
 namespace ms_audio = multiseat::modules::audio;
+namespace ms_session = multiseat::modules::session;
 
 class GraphWidget : public QWidget {
     Q_OBJECT
@@ -96,13 +100,15 @@ public:
         m_nameLabel = new QLabel(name, this); m_nameLabel->setAlignment(Qt::AlignCenter); m_nameLabel->setStyleSheet("font-size: 8px; color: #aaa; background: transparent;"); m_nameLabel->setWordWrap(true); l->addWidget(m_nameLabel);
         m_btnRem = new QPushButton("✕", this); m_btnRem->setFixedSize(16, 16); m_btnRem->hide();
         connect(m_btnRem, &QPushButton::clicked, this, &DeviceWidget::requestRemoval);
-        m_statusLabel = new QLabel(this); m_statusLabel->setFixedSize(6, 6); m_statusLabel->setStyleSheet("background-color: rgb(0, 230, 118); border-radius: 3px;"); m_statusLabel->hide();
+        m_statusLabel = new QLabel(this); m_statusLabel->setFixedSize(6, 6); m_statusLabel->setAutoFillBackground(true); m_statusLabel->setStyleSheet("border-radius: 3px;"); m_statusLabel->hide();
         m_blinkTimer = new QTimer(this); connect(m_blinkTimer, &QTimer::timeout, [this](){ 
             if(m_inWorkstation) {
                 m_blinkVal += m_blinkDir;
                 if (m_blinkVal > 230) { m_blinkVal = 230; m_blinkDir = -10; }
                 else if (m_blinkVal < 50) { m_blinkVal = 50; m_blinkDir = 10; }
-                m_statusLabel->setStyleSheet(QString("background-color: rgb(0, %1, %2); border-radius: 3px;").arg(m_blinkVal).arg(m_blinkVal/2));
+                QPalette pal = m_statusLabel->palette();
+                pal.setColor(QPalette::Window, QColor(0, m_blinkVal, m_blinkVal/2));
+                m_statusLabel->setPalette(pal);
             }
         });
         resetStyle();
@@ -189,8 +195,16 @@ public:
         auto* lL = new QVBoxLayout(lF); lL->setContentsMargins(15, 5, 15, 5);
         m_con = new QTextEdit(this); m_con->setReadOnly(true); m_con->setStyleSheet("background: transparent; color: #ff1744; border: none; font-family: 'Consolas'; font-size: 10px;");
         lL->addWidget(m_con); mV->addWidget(lF);
-        setupDash(); setupVis(); setupLogTab(); setupLic(); setCentralWidget(c); load(); 
+        setupDash(); setupVis(); setupAppLauncher(); setupLogTab(); setupLic(); setCentralWidget(c); load(); 
         ms_input::InputManager::registerDevices((HWND)winId());
+        
+        // Asynchronous initialization to prevent blank screen
+        QTimer::singleShot(100, this, [this](){
+            detect();
+            refreshInv();
+            m_con->append("[SYSTEM] Interface ready. Hardware initialized.");
+        });
+
         auto* tm = new QTimer(this); connect(tm, &QTimer::timeout, this, &MainWindow::updateStats); tm->start(1000);
         auto* logT = new QTimer(this); connect(logT, &QTimer::timeout, this, &MainWindow::syncLogs); logT->start(2000);
         checkService();
@@ -201,6 +215,7 @@ private:
     QTabWidget* m_t; QGridLayout* m_inv; QHBoxLayout* m_wsL; QTextEdit* m_con, *m_logView; GraphWidget *m_cpu, *m_ram; QLabel *m_spec, *m_cap;
     QMap<QString, DeviceWidget*> m_devs; QMap<HANDLE, DeviceWidget*> m_hMap; QList<WorkstationZone*> m_zs;
     QSystemTrayIcon* m_trayIcon = nullptr;
+    qint64 m_logPos = 0;
     void checkService() {
         bool running = false;
         HANDLE hSnapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
@@ -252,9 +267,27 @@ private:
     void syncLogs() {
         QFile f(QApplication::applicationDirPath() + "/logs/multiseat.log");
         if (f.open(QIODevice::ReadOnly)) {
-            QTextStream in(&f); QString content = in.readAll();
-            if(content.length() > m_logView->toPlainText().length()) {
-                m_logView->setPlainText(content); m_logView->verticalScrollBar()->setValue(m_logView->verticalScrollBar()->maximum());
+            qint64 size = f.size();
+            if (size < m_logPos) m_logPos = 0; // File was truncated
+
+            // Optimization: If reading from start and file is large, skip to the end
+            if (m_logPos == 0 && size > 50000) {
+                m_logPos = size - 50000;
+            }
+
+            f.seek(m_logPos);
+            if (!f.atEnd()) {
+                QTextStream in(&f); QString newContent = in.readAll();
+                m_logPos = f.pos();
+                m_logView->append(newContent);
+                // Limit log view to last 1000 lines
+                if (m_logView->document()->blockCount() > 1000) {
+                    QTextCursor cursor = m_logView->textCursor();
+                    cursor.movePosition(QTextCursor::Start);
+                    cursor.movePosition(QTextCursor::Down, QTextCursor::KeepAnchor, 500);
+                    cursor.removeSelectedText();
+                }
+                m_logView->verticalScrollBar()->setValue(m_logView->verticalScrollBar()->maximum());
             }
             f.close();
         }
@@ -271,10 +304,71 @@ private:
         l->addWidget(m_cpu); l->addSpacing(20); l->addWidget(m_ram); l->addStretch(); h->addLayout(l, 3);
         auto* r = new QVBoxLayout(); auto* box = new QFrame(w); box->setStyleSheet("background: #111; border: 1px solid #222;");
         auto* bL = new QVBoxLayout(box); bL->setContentsMargins(25, 25, 25, 25);
-        m_spec = new QLabel("Detecting...", box); m_spec->setStyleSheet("font-size: 13px; line-height: 160%;"); bL->addWidget(m_spec);
-        m_cap = new QLabel("0 SEATS", box); m_cap->setStyleSheet("color: #4caf50; font-size: 45px; font-weight: 900;"); bL->addWidget(m_cap); bL->addStretch(); r->addWidget(box); r->addStretch(); h->addLayout(r, 2);
-        m_t->addTab(w, "Dashboard"); detect();
+        m_spec = new QLabel("Scanning hardware...", box); m_spec->setStyleSheet("font-size: 13px; line-height: 160%;"); bL->addWidget(m_spec);
+        m_cap = new QLabel("- SEATS", box); m_cap->setStyleSheet("color: #4caf50; font-size: 45px; font-weight: 900;"); bL->addWidget(m_cap); bL->addStretch(); r->addWidget(box); r->addStretch(); h->addLayout(r, 2);
+        m_t->addTab(w, "Dashboard");
     }
+
+    void setupAppLauncher() {
+        auto* w = new QWidget(); auto* v = new QVBoxLayout(w); v->setContentsMargins(30, 30, 30, 30);
+        auto* h = new QLabel("RYZER APP LAUNCHER (UNIVERSAL ISOLATION)", w); h->setStyleSheet("font-weight: bold; color: #ff1744; font-size: 16px; margin-bottom: 20px;"); v->addWidget(h);
+        
+        auto* sc = new QScrollArea(w); sc->setWidgetResizable(true); sc->setStyleSheet("background: transparent; border: none;");
+        auto* scC = new QWidget(); auto* g = new QGridLayout(scC); g->setSpacing(20);
+        
+        for (int i = 0; i < 4; ++i) { // Support up to 4 Workstations in launcher for now
+            auto* box = new QGroupBox(QString("Workstation %1").arg(i+1), scC);
+            box->setStyleSheet("QGroupBox { border: 1px solid #333; margin-top: 20px; color: white; font-weight: bold; } QGroupBox::title { subcontrol-origin: margin; left: 10px; }");
+            auto* bL = new QVBoxLayout(box);
+            
+            auto* btnChrome = new QPushButton("🚀 Launch Chrome", box);
+            btnChrome->setStyleSheet("background: #333; color: white; padding: 10px; text-align: left;");
+            connect(btnChrome, &QPushButton::clicked, [this, i](){ 
+                launchApp(i+1, L"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe");
+            });
+            bL->addWidget(btnChrome);
+
+            auto* btnVSCode = new QPushButton("💻 Launch VS Code", box);
+            btnVSCode->setStyleSheet("background: #333; color: white; padding: 10px; text-align: left;");
+            connect(btnVSCode, &QPushButton::clicked, [this, i](){ 
+                launchApp(i+1, L"C:\\Users\\" + QString::fromLocal8Bit(qgetenv("USERNAME")).toStdWString() + L"\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe");
+            });
+            bL->addWidget(btnVSCode);
+
+            auto* btnOffice = new QPushButton("📄 Launch Word", box);
+            btnOffice->setStyleSheet("background: #333; color: white; padding: 10px; text-align: left;");
+            connect(btnOffice, &QPushButton::clicked, [this, i](){ 
+                launchApp(i+1, L"C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE");
+            });
+            bL->addWidget(btnOffice);
+
+            auto* btnCustom = new QPushButton("📁 Launch Custom EXE...", box);
+            btnCustom->setStyleSheet("background: #ff1744; color: white; font-weight: bold; padding: 10px;");
+            connect(btnCustom, &QPushButton::clicked, [this, i](){ 
+                QString file = QFileDialog::getOpenFileName(this, "Select Executable", "C:\\", "Executables (*.exe)");
+                if (!file.isEmpty()) launchApp(i+1, file.toStdWString());
+            });
+            bL->addWidget(btnCustom);
+            
+            g->addWidget(box, i / 2, i % 2);
+        }
+        
+        sc->setWidget(scC); v->addWidget(sc);
+        m_t->addTab(w, "App Launcher");
+    }
+
+    void launchApp(int wsId, const std::wstring& path) {
+        if (!QFile::exists(QString::fromStdWString(path))) {
+            m_con->append(QString("[ERROR] App not found at: %1").arg(QString::fromStdWString(path)));
+            return;
+        }
+        if (ms_session::SessionManager::getInstance().launchUniversalIsolatedApp(wsId, path)) {
+            m_con->append(QString("[SYSTEM] WS %1: Launched %2 with Isolated Profile.").arg(wsId).arg(QString::fromStdWString(path).section('\\', -1)));
+        } else {
+            m_con->append(QString("[ERROR] Failed to launch isolated app for WS %1").arg(wsId));
+        }
+    }
+
     void detect() { SYSTEM_INFO si; GetSystemInfo(&si); MEMORYSTATUSEX m; m.dwLength = sizeof(m); GlobalMemoryStatusEx(&m); m_spec->setText(QString("<b>Hardware Profile</b><br>Threads: %1<br>Memory: %2 GB").arg(si.dwNumberOfProcessors).arg(m.ullTotalPhys / (1024*1024*1024))); m_cap->setText(QString("%1 SEATS").arg(si.dwNumberOfProcessors)); }
     void setupVis() {
         auto* w = new QWidget(); auto* h = new QHBoxLayout(w); h->setContentsMargins(20,20,20,20); h->setSpacing(20);
@@ -342,10 +436,49 @@ private:
     void reL() { QList<DeviceWidget*> ws; for(int i=0; i<m_inv->count(); ++i){ auto* w=qobject_cast<DeviceWidget*>(m_inv->itemAt(i)->widget()); if(w) ws.append(w); } for(auto* w:ws) m_inv->removeWidget(w); for(int i=0; i<ws.size(); ++i) m_inv->addWidget(ws[i], i/2, i%2); }
     void onReset() { if(QMessageBox::question(this, "Reset", "Clear all?")==QMessageBox::Yes) for(auto* z:m_zs) z->clearAll(); }
     void onApp() { save(); rest(); QMessageBox::information(this, "Berhasil", "Pengaturan berhasil diterapkan dan Service dijalankan ulang!"); }
-    void save() { QJsonObject r; QJsonArray zs; for(auto* z:m_zs) { QJsonObject o; o["title"]=z->title(); o["devices"]=z->devices(); zs.append(o); } r["workstations"]=zs; QFile f(QApplication::applicationDirPath()+"/config.json"); if(f.open(QIODevice::WriteOnly)) f.write(QJsonDocument(r).toJson()); HKEY k; if(RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_SET_VALUE, &k)==ERROR_SUCCESS) { QString sP = QDir::toNativeSeparators(QApplication::applicationDirPath() + "/multiseat_service.exe"); std::string p = sP.toStdString(); RegSetValueExA(k, "RyzeR", 0, REG_SZ, (const BYTE*)p.c_str(), static_cast<DWORD>(p.length() + 1)); RegCloseKey(k); } }
+    void save() {
+        QJsonObject r; QJsonArray zs; 
+        for(int i = 0; i < m_zs.size(); ++i) { 
+            auto* z = m_zs[i];
+            QJsonObject o; o["title"]=z->title(); o["devices"]=z->devices(); zs.append(o); 
+            
+            // Phase 3: Update Audio Mapping
+            QJsonArray devs = z->devices();
+            for (auto v : devs) {
+                QString dp = v.toObject()["path"].toString();
+                if (m_devs.contains(dp) && m_devs[dp]->type() == "Audio") {
+                    ms_audio::AudioManager::getInstance().assignDeviceToWorkstation(i + 1, dp.toStdWString());
+                }
+            }
+        } 
+        r["workstations"]=zs; QFile f(QApplication::applicationDirPath()+"/config.json"); if(f.open(QIODevice::WriteOnly)) f.write(QJsonDocument(r).toJson()); HKEY k; if(RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_SET_VALUE, &k)==ERROR_SUCCESS) { QString sP = QDir::toNativeSeparators(QApplication::applicationDirPath() + "/multiseat_service.exe"); std::string p = sP.toStdString(); RegSetValueExA(k, "RyzeR", 0, REG_SZ, (const BYTE*)p.c_str(), static_cast<DWORD>(p.length() + 1)); RegCloseKey(k); } }
     void load() { QFile f(QApplication::applicationDirPath()+"/config.json"); if(!f.exists()||!f.open(QIODevice::ReadOnly)) return; QJsonArray zs = QJsonDocument::fromJson(f.readAll()).object()["workstations"].toArray(); for(int i=0; i<zs.size(); ++i) { if(i>=m_zs.size()) addWS(); for(auto d : zs[i].toObject()["devices"].toArray()) onDrop(d.toObject()["path"].toString(), m_zs[i]); } }
     void rest() { QProcess::execute("taskkill /F /IM multiseat_service.exe"); QTimer::singleShot(850, this, [this](){ QString p=QApplication::applicationDirPath()+"/multiseat_service.exe"; if(QFile::exists(p)) QProcess::startDetached(p); m_con->append("[SYSTEM] Service Reloaded."); }); }
-    bool nativeEvent(const QByteArray&, void* msg, qintptr*) override { MSG* m = static_cast<MSG*>(msg); if(m->message == WM_INPUT) { RAWINPUT ri; UINT s = sizeof(ri); if(GetRawInputData((HRAWINPUT)m->lParam, RID_INPUT, &ri, &s, sizeof(RAWINPUTHEADER)) != (UINT)-1) { bool isClick = (ri.header.dwType == RIM_TYPEMOUSE && ri.data.mouse.usButtonFlags != 0); bool isKey = (ri.header.dwType == RIM_TYPEKEYBOARD); if (isClick || isKey) { HANDLE h = ri.header.hDevice; if(m_hMap.contains(h)) m_hMap[h]->highlight(); m_con->append(QString("[%1] Action on HW: 0x%2").arg(QTime::currentTime().toString("ss.zzz"), QString::number((quint64)h, 16))); } } } return false; }
+    bool nativeEvent(const QByteArray&, void* msg, qintptr*) override { 
+        MSG* m = static_cast<MSG*>(msg); 
+        if(m->message == WM_INPUT) { 
+            RAWINPUT ri; UINT s = sizeof(ri); 
+            if(GetRawInputData((HRAWINPUT)m->lParam, RID_INPUT, &ri, &s, sizeof(RAWINPUTHEADER)) != (UINT)-1) { 
+                bool isClick = (ri.header.dwType == RIM_TYPEMOUSE && (ri.data.mouse.usButtonFlags & (RI_MOUSE_LEFT_BUTTON_DOWN | RI_MOUSE_RIGHT_BUTTON_DOWN))); 
+                bool isKey = (ri.header.dwType == RIM_TYPEKEYBOARD && (ri.data.keyboard.Flags & RI_KEY_BREAK) == 0); 
+                if (isClick || isKey) { 
+                    HANDLE h = ri.header.hDevice; 
+                    if(m_hMap.contains(h)) m_hMap[h]->highlight(); 
+                    // Throttle console logging to avoid UI lag
+                    static QElapsedTimer lastLog;
+                    if (!lastLog.isValid() || lastLog.elapsed() > 100) {
+                        m_con->append(QString("[%1] Action on HW: 0x%2").arg(QTime::currentTime().toString("ss.zzz"), QString::number((quint64)h, 16))); 
+                        if (m_con->document()->blockCount() > 50) { // Keep only 50 lines in mini-console
+                            QTextCursor c = m_con->textCursor(); c.movePosition(QTextCursor::Start);
+                            c.movePosition(QTextCursor::Down, QTextCursor::KeepAnchor, 1); c.removeSelectedText();
+                        }
+                        lastLog.restart();
+                    }
+                } 
+            } 
+        } 
+        return false; 
+    }
 };
 int main(int argc, char *argv[]) { 
     QApplication a(argc, argv); 

@@ -83,4 +83,49 @@ bool InputManager::registerDevices(HWND hWnd) {
     return RegisterRawInputDevices(rid, 2, sizeof(rid[0]));
 }
 
+static HHOOK g_mouseHook = NULL;
+static HHOOK g_kbdHook = NULL;
+static bool g_hooksActive = false;
+
+LRESULT CALLBACK LowLevelMouseProc(int nCode, WPARAM wParam, LPARAM lParam) {
+    if (nCode < 0) return CallNextHookEx(NULL, nCode, wParam, lParam);
+
+    if (nCode == HC_ACTION && g_hooksActive) {
+        MSLLHOOKSTRUCT* pMouse = (MSLLHOOKSTRUCT*)lParam;
+        if ((pMouse->flags & LLMHF_INJECTED) == 0) {
+            // Real physical mouse movement/click. Block it to prevent OS cursor from moving.
+            // RawInput will pick it up and decide where it goes.
+            return 1; 
+        }
+    }
+    return CallNextHookEx(g_mouseHook, nCode, wParam, lParam);
+}
+
+LRESULT CALLBACK LowLevelKeyboardProc(int nCode, WPARAM wParam, LPARAM lParam) {
+    if (nCode < 0) return CallNextHookEx(NULL, nCode, wParam, lParam);
+
+    if (nCode == HC_ACTION && g_hooksActive) {
+        KBDLLHOOKSTRUCT* pKbd = (KBDLLHOOKSTRUCT*)lParam;
+        if ((pKbd->flags & LLKHF_INJECTED) == 0) {
+            // Real physical key press. Block it.
+            return 1;
+        }
+    }
+    return CallNextHookEx(g_kbdHook, nCode, wParam, lParam);
+}
+
+void InputManager::startHooks() {
+    if (!g_mouseHook) g_mouseHook = SetWindowsHookEx(WH_MOUSE_LL, LowLevelMouseProc, GetModuleHandle(NULL), 0);
+    if (!g_kbdHook) g_kbdHook = SetWindowsHookEx(WH_KEYBOARD_LL, LowLevelKeyboardProc, GetModuleHandle(NULL), 0);
+}
+
+void InputManager::stopHooks() {
+    if (g_mouseHook) { UnhookWindowsHookEx(g_mouseHook); g_mouseHook = NULL; }
+    if (g_kbdHook) { UnhookWindowsHookEx(g_kbdHook); g_kbdHook = NULL; }
+}
+
+void InputManager::setHooksActive(bool active) {
+    g_hooksActive = active;
+}
+
 } // namespace multiseat::modules::input

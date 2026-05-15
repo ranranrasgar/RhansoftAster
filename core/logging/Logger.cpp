@@ -14,32 +14,33 @@ Logger& Logger::getInstance() {
 Logger::Logger() {
     char path[MAX_PATH];
     GetModuleFileNameA(NULL, path, MAX_PATH);
-    std::string dir = std::string(path).substr(0, std::string(path).find_last_of("\\/"));
+    std::string exePath(path);
+    std::string dir = exePath.substr(0, exePath.find_last_of("\\/"));
     std::string logDir = dir + "\\logs";
     CreateDirectoryA(logDir.c_str(), NULL);
+    
+    std::string logFile = logDir + "\\multiseat.log";
+    m_file.open(logFile, std::ios::app);
 }
 
 Logger::~Logger() {
+    if (m_file.is_open()) {
+        m_file.close();
+    }
 }
 
 void Logger::log(LogLevel level, const std::string& message) {
     std::lock_guard<std::mutex> lock(m_mutex);
     
-    std::stringstream ss;
-    ss << "[" << getCurrentTimestamp() << "] [" << levelToString(level) << "] " << message << "\n";
-    std::string fullMessage = ss.str();
+    std::string ts = getCurrentTimestamp();
+    std::string lvl = levelToString(level);
     
-    // Open, Write, and Close immediately to prevent file locking
-    std::ofstream file;
-    char path[MAX_PATH];
-    GetModuleFileNameA(NULL, path, MAX_PATH);
-    std::string dir = std::string(path).substr(0, std::string(path).find_last_of("\\/"));
-    std::string logFile = dir + "\\logs\\multiseat.log";
+    // Efficiently build message without excessive string copies
+    std::string fullMessage = "[" + ts + "] [" + lvl + "] " + message + "\n";
     
-    file.open(logFile, std::ios::app);
-    if (file.is_open()) {
-        file << fullMessage;
-        file.close();
+    if (m_file.is_open()) {
+        m_file << fullMessage;
+        m_file.flush(); // Ensure it's written, but keep file open
     }
     
     std::cout << fullMessage;

@@ -3,6 +3,12 @@
 #include <vector>
 #include <string>
 #include "../../core/logging/Logger.h"
+#include "../../modules/input/InputManager.h"
+#include "../../modules/input/InputRouter.h"
+#include "../../modules/cursor/CursorManager.h"
+
+using namespace multiseat::modules::input;
+using namespace multiseat::modules::cursor;
 
 using namespace multiseat::core;
 
@@ -44,9 +50,28 @@ void ExtendDisplays() {
 }
 
 void RunServiceLogic() {
-    Logger::getInstance().info("Rhansoft Service Engine Active.");
+    Logger::getInstance().info("RyzeR Service Engine Active.");
     ExtendDisplays();
-    while (true) { Sleep(1000); }
+
+    // Initialize Input
+    InputManager::startHooks();
+    InputManager::setHooksActive(true);
+
+    // Register for raw input (we need a window for this)
+    HWND hWnd = CreateWindowExA(0, "STATIC", "InputSink", 0, 0, 0, 0, 0, HWND_MESSAGE, NULL, NULL, NULL);
+    InputManager::registerDevices(hWnd);
+
+    Logger::getInstance().info("Input routing and hooks initialized.");
+
+    // Message loop for Raw Input and Hooks
+    MSG msg;
+    while (GetMessage(&msg, NULL, 0, 0)) {
+        if (msg.message == WM_INPUT) {
+            InputRouter::getInstance().handleRawInput((HRAWINPUT)msg.lParam);
+        }
+        TranslateMessage(&msg);
+        DispatchMessage(&msg);
+    }
 }
 
 int main(int argc, char* argv[]) {

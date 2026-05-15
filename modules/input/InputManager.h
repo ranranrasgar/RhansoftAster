@@ -31,6 +31,11 @@ public:
     
     // Register for raw input (needed for Phase 5)
     static bool registerDevices(HWND hWnd);
+
+    // Global Hooks
+    static void startHooks();
+    static void stopHooks();
+    static void setHooksActive(bool active);
 };
 
 } // namespace multiseat::modules::input

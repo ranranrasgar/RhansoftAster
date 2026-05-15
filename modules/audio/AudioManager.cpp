@@ -1,18 +1,18 @@
 #include "AudioManager.h"
 #include <mmdeviceapi.h>
 #include <functiondiscoverykeys_devpkey.h>
+#include <iostream>
 
 namespace multiseat::modules::audio {
 
 std::vector<AudioDeviceInfo> AudioManager::enumerateRenderDevices() {
     std::vector<AudioDeviceInfo> devices;
-    HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
     IMMDeviceEnumerator* pEnumerator = NULL;
-    hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), NULL, CLSCTX_ALL, __uuidof(IMMDeviceEnumerator), (void**)&pEnumerator);
+    HRESULT hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), NULL, CLSCTX_ALL, __uuidof(IMMDeviceEnumerator), (void**)&pEnumerator);
     if (FAILED(hr)) return devices;
 
     IMMDeviceCollection* pCollection = NULL;
-    // eRender for Speakers, eCapture for Microphones
     hr = pEnumerator->EnumAudioEndpoints(eRender, DEVICE_STATE_ACTIVE, &pCollection);
     if (SUCCEEDED(hr)) {
         UINT count;
@@ -31,7 +31,6 @@ std::vector<AudioDeviceInfo> AudioManager::enumerateRenderDevices() {
                 AudioDeviceInfo info;
                 info.id = pwszID;
                 info.friendlyName = varName.pwszVal ? varName.pwszVal : L"Unknown Output";
-                info.isDefault = false; // Simplified
                 devices.push_back(info);
                 PropVariantClear(&varName);
                 CoTaskMemFree(pwszID);
@@ -45,7 +44,6 @@ std::vector<AudioDeviceInfo> AudioManager::enumerateRenderDevices() {
     return devices;
 }
 
-// NEW: Enumerate Microphones
 std::vector<AudioDeviceInfo> AudioManager::enumerateCaptureDevices() {
     std::vector<AudioDeviceInfo> devices;
     IMMDeviceEnumerator* pEnumerator = NULL;
@@ -84,6 +82,62 @@ std::vector<AudioDeviceInfo> AudioManager::enumerateCaptureDevices() {
     return devices;
 }
 
-void AudioManager::assignDeviceToWorkstation(const std::wstring& deviceId, int wsId) {}
+void AudioManager::assignDeviceToWorkstation(int wsId, const std::wstring& deviceId) {
+    m_wsAudioMap[wsId] = deviceId;
+}
+
+std::wstring AudioManager::getAssignedAudioDevice(int wsId) {
+    auto it = m_wsAudioMap.find(wsId);
+    if (it != m_wsAudioMap.end()) return it->second;
+    return L"";
+}
+
+AudioManager& AudioManager::getInstance() {
+    static AudioManager instance;
+    return instance;
+}
+
+// Internal COM Interfaces for Audio Redirection
+MIDL_INTERFACE("f8679f50-ad80-4d46-a293-6e9ef1e24b9c")
+IAudioPolicyConfigFactory : public IUnknown {
+public:
+    virtual HRESULT STDMETHODCALLTYPE CreatePolicyConfig(REFIID riid, void **ppv) = 0;
+};
+
+MIDL_INTERFACE("ab413735-519b-449d-bb8e-b539c368623b")
+IAudioPolicyConfig : public IUnknown {
+public:
+    virtual HRESULT STDMETHODCALLTYPE GetPersistedDefaultAudioEndpoint(PCWSTR, ERole, PWSTR*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetPersistedDefaultAudioEndpoint(PCWSTR appPath, ERole role, PCWSTR endpointId) = 0;
+    virtual HRESULT STDMETHODCALLTYPE ClearPersistedDefaultAudioEndpoint(PCWSTR, ERole) = 0;
+};
+
+bool AudioManager::setProcessDefaultAudioDevice(DWORD processId, const std::wstring& deviceId) {
+    HANDLE hProcess = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, processId);
+    if (!hProcess) return false;
+
+    wchar_t exePath[MAX_PATH];
+    DWORD size = MAX_PATH;
+    if (!QueryFullProcessImageNameW(hProcess, 0, exePath, &size)) {
+        CloseHandle(hProcess);
+        return false;
+    }
+    CloseHandle(hProcess);
+
+    CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    
+    ComPtr<IAudioPolicyConfigFactory> pFactory;
+    HRESULT hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), NULL, CLSCTX_ALL, __uuidof(IAudioPolicyConfigFactory), (void**)&pFactory);
+    if (FAILED(hr)) return false;
+
+    ComPtr<IAudioPolicyConfig> pConfig;
+    hr = pFactory->CreatePolicyConfig(__uuidof(IAudioPolicyConfig), (void**)&pConfig);
+    if (FAILED(hr)) return false;
+
+    pConfig->SetPersistedDefaultAudioEndpoint(exePath, eMultimedia, deviceId.c_str());
+    pConfig->SetPersistedDefaultAudioEndpoint(exePath, eConsole, deviceId.c_str());
+
+    return true;
+}
 
 } // namespace multiseat::modules::audio

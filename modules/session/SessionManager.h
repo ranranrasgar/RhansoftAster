@@ -2,6 +2,8 @@
 #include <windows.h>
 #include <map>
 #include <mutex>
+#include <string>
+#include <vector>
 
 namespace multiseat::modules::session {
 
@@ -13,6 +15,9 @@ public:
     HWND getWorkstationWindow(int wsId);
 
     void dispatchKeyToWorkstation(int wsId, UINT vKey, bool isDown);
+
+    // Universal App Isolation
+    bool launchUniversalIsolatedApp(int wsId, const std::wstring& appPath, const std::wstring& arguments = L"");
 
 private:
     SessionManager() = default;
