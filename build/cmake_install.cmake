@@ -1,4 +1,4 @@
-# Install script for directory: C:/laragon/www/NextJS/aster
+# Install script for directory: C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -34,28 +34,33 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("C:/laragon/www/NextJS/aster/build/core/cmake_install.cmake")
+  include("C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/core/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("C:/laragon/www/NextJS/aster/build/modules/cmake_install.cmake")
+  include("C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/modules/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("C:/laragon/www/NextJS/aster/build/apps/gui/cmake_install.cmake")
+  include("C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("C:/laragon/www/NextJS/aster/build/apps/service/cmake_install.cmake")
+  include("C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/service/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/emergency_stop/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "C:/laragon/www/NextJS/aster/build/install_local_manifest.txt"
+  file(WRITE "C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
 if(CMAKE_INSTALL_COMPONENT)
@@ -71,6 +76,6 @@ else()
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "C:/laragon/www/NextJS/aster/build/${CMAKE_INSTALL_MANIFEST}"
+  file(WRITE "C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

@@ -1,6 +1,6 @@
-C:\laragon\www\NextJS\aster\core\logging\Logger.cpp;C:\laragon\www\NextJS\aster\build\core\core_lib.dir\Release\Logger.obj
-C:\laragon\www\NextJS\aster\core\ipc\NamedPipe.cpp;C:\laragon\www\NextJS\aster\build\core\core_lib.dir\Release\NamedPipe.obj
-C:\laragon\www\NextJS\aster\core\config\ConfigManager.cpp;C:\laragon\www\NextJS\aster\build\core\core_lib.dir\Release\ConfigManager.obj
-C:\laragon\www\NextJS\aster\core\utils\LicensingManager.cpp;C:\laragon\www\NextJS\aster\build\core\core_lib.dir\Release\LicensingManager.obj
-C:\laragon\www\NextJS\aster\third_party\sqlite3.c;C:\laragon\www\NextJS\aster\build\core\core_lib.dir\Release\sqlite3.obj
-C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\mocs_compilation_Release.cpp;C:\laragon\www\NextJS\aster\build\core\core_lib.dir\Release\mocs_compilation_Release.obj
+C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\logging\Logger.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib.dir\Release\Logger.obj
+C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\ipc\NamedPipe.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib.dir\Release\NamedPipe.obj
+C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\config\ConfigManager.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib.dir\Release\ConfigManager.obj
+C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\utils\LicensingManager.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib.dir\Release\LicensingManager.obj
+C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party\sqlite3.c;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib.dir\Release\sqlite3.obj
+C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\mocs_compilation_Release.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib.dir\Release\mocs_compilation_Release.obj

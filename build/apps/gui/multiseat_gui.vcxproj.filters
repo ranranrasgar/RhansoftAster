@@ -1,28 +1,28 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\apps\gui\multiseat_gui_autogen\mocs_compilation_Debug.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\apps\gui\multiseat_gui_autogen\mocs_compilation_Debug.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\apps\gui\main.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\apps\gui\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\apps\gui\multiseat_gui_autogen\mocs_compilation_Release.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\apps\gui\multiseat_gui_autogen\mocs_compilation_Release.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\apps\gui\multiseat_gui_autogen\mocs_compilation_MinSizeRel.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\apps\gui\multiseat_gui_autogen\mocs_compilation_MinSizeRel.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\apps\gui\multiseat_gui_autogen\mocs_compilation_RelWithDebInfo.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\apps\gui\multiseat_gui_autogen\mocs_compilation_RelWithDebInfo.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\laragon\www\NextJS\aster\apps\gui\CMakeLists.txt" />
+    <CustomBuild Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\apps\gui\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{ADE8BC8F-1184-3B9D-933E-C71020B623AA}</UniqueIdentifier>
+      <UniqueIdentifier>{9316596B-7F8D-3738-AC22-177C8A51E2E1}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <PreferredToolArchitecture>x64</PreferredToolArchitecture>
   </PropertyGroup>
@@ -22,7 +22,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{9D7A4528-6D47-38E3-B198-5E72181E0A9B}</ProjectGuid>
+    <ProjectGuid>{F01898B4-7BCF-3928-9545-5F3768987B0E}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
     <Platform>x64</Platform>
@@ -33,22 +33,22 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -59,27 +59,27 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
     <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\laragon\www\NextJS\aster\build\core\Debug\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\Debug\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">core_lib.dir\Debug\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">core_lib</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\laragon\www\NextJS\aster\build\core\Release\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\Release\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">core_lib.dir\Release\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">core_lib</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\laragon\www\NextJS\aster\build\core\MinSizeRel\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\MinSizeRel\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">core_lib.dir\MinSizeRel\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">core_lib</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.lib</TargetExt>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\laragon\www\NextJS\aster\build\core\RelWithDebInfo\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\RelWithDebInfo\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">core_lib.dir\RelWithDebInfo\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">core_lib</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.lib</TargetExt>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_Debug;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/6.11.1/msvc2022_64/include/QtCore" /external:I "C:/Qt/6.11.1/msvc2022_64/include" /external:I "C:/Qt/6.11.1/msvc2022_64/mkspecs/win32-msvc" -Zc:__cplusplus -utf-8</AdditionalOptions>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_Debug;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/6.7.2/msvc2019_64/include/QtCore" /external:I "C:/Qt/6.7.2/msvc2019_64/include" /external:I "C:/Qt/6.7.2/msvc2019_64/mkspecs/win32-msvc" -Zc:__cplusplus -utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <BufferSecurityCheck></BufferSecurityCheck>
@@ -106,10 +106,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;QT_CORE_LIB;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_Debug;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;C:\Qt\6.11.1\msvc2022_64\include\QtCore;C:\Qt\6.11.1\msvc2022_64\include;C:\Qt\6.11.1\msvc2022_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_Debug;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;C:\Qt\6.7.2\msvc2019_64\include\QtCore;C:\Qt\6.7.2\msvc2019_64\include;C:\Qt\6.7.2\msvc2019_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_Debug;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;C:\Qt\6.11.1\msvc2022_64\include\QtCore;C:\Qt\6.11.1\msvc2022_64\include;C:\Qt\6.11.1\msvc2022_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_Debug;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;C:\Qt\6.7.2\msvc2019_64\include\QtCore;C:\Qt\6.7.2\msvc2019_64\include;C:\Qt\6.7.2\msvc2019_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -120,11 +120,11 @@
       <UseUtf8Encoding>Always</UseUtf8Encoding>
       <Message>Automatic MOC and UIC for target core_lib</Message>
       <Command>setlocal
-cd C:\laragon\www\NextJS\aster\build\core
+cd C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core
 if %errorlevel% neq 0 goto :cmEnd
 C:
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen C:/laragon/www/NextJS/aster/build/core/CMakeFiles/core_lib_autogen.dir/AutogenInfo.json Debug
+"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/core/CMakeFiles/core_lib_autogen.dir/AutogenInfo.json Debug
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -139,8 +139,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_Release;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/6.11.1/msvc2022_64/include/QtCore" /external:I "C:/Qt/6.11.1/msvc2022_64/include" /external:I "C:/Qt/6.11.1/msvc2022_64/mkspecs/win32-msvc" -Zc:__cplusplus -utf-8</AdditionalOptions>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_Release;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/6.7.2/msvc2019_64/include/QtCore" /external:I "C:/Qt/6.7.2/msvc2019_64/include" /external:I "C:/Qt/6.7.2/msvc2019_64/mkspecs/win32-msvc" -Zc:__cplusplus -utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <BufferSecurityCheck></BufferSecurityCheck>
@@ -168,10 +168,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_Release;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;C:\Qt\6.11.1\msvc2022_64\include\QtCore;C:\Qt\6.11.1\msvc2022_64\include;C:\Qt\6.11.1\msvc2022_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_Release;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;C:\Qt\6.7.2\msvc2019_64\include\QtCore;C:\Qt\6.7.2\msvc2019_64\include;C:\Qt\6.7.2\msvc2019_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_Release;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;C:\Qt\6.11.1\msvc2022_64\include\QtCore;C:\Qt\6.11.1\msvc2022_64\include;C:\Qt\6.11.1\msvc2022_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_Release;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;C:\Qt\6.7.2\msvc2019_64\include\QtCore;C:\Qt\6.7.2\msvc2019_64\include;C:\Qt\6.7.2\msvc2019_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -182,11 +182,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <UseUtf8Encoding>Always</UseUtf8Encoding>
       <Message>Automatic MOC and UIC for target core_lib</Message>
       <Command>setlocal
-cd C:\laragon\www\NextJS\aster\build\core
+cd C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core
 if %errorlevel% neq 0 goto :cmEnd
 C:
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen C:/laragon/www/NextJS/aster/build/core/CMakeFiles/core_lib_autogen.dir/AutogenInfo.json Release
+"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/core/CMakeFiles/core_lib_autogen.dir/AutogenInfo.json Release
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -201,8 +201,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_MinSizeRel;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/6.11.1/msvc2022_64/include/QtCore" /external:I "C:/Qt/6.11.1/msvc2022_64/include" /external:I "C:/Qt/6.11.1/msvc2022_64/mkspecs/win32-msvc" -Zc:__cplusplus -utf-8</AdditionalOptions>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_MinSizeRel;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/6.7.2/msvc2019_64/include/QtCore" /external:I "C:/Qt/6.7.2/msvc2019_64/include" /external:I "C:/Qt/6.7.2/msvc2019_64/mkspecs/win32-msvc" -Zc:__cplusplus -utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <BufferSecurityCheck></BufferSecurityCheck>
@@ -230,10 +230,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_MinSizeRel;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;C:\Qt\6.11.1\msvc2022_64\include\QtCore;C:\Qt\6.11.1\msvc2022_64\include;C:\Qt\6.11.1\msvc2022_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_MinSizeRel;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;C:\Qt\6.7.2\msvc2019_64\include\QtCore;C:\Qt\6.7.2\msvc2019_64\include;C:\Qt\6.7.2\msvc2019_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_MinSizeRel;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;C:\Qt\6.11.1\msvc2022_64\include\QtCore;C:\Qt\6.11.1\msvc2022_64\include;C:\Qt\6.11.1\msvc2022_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_MinSizeRel;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;C:\Qt\6.7.2\msvc2019_64\include\QtCore;C:\Qt\6.7.2\msvc2019_64\include;C:\Qt\6.7.2\msvc2019_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -244,11 +244,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <UseUtf8Encoding>Always</UseUtf8Encoding>
       <Message>Automatic MOC and UIC for target core_lib</Message>
       <Command>setlocal
-cd C:\laragon\www\NextJS\aster\build\core
+cd C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core
 if %errorlevel% neq 0 goto :cmEnd
 C:
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen C:/laragon/www/NextJS/aster/build/core/CMakeFiles/core_lib_autogen.dir/AutogenInfo.json MinSizeRel
+"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/core/CMakeFiles/core_lib_autogen.dir/AutogenInfo.json MinSizeRel
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -263,8 +263,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_RelWithDebInfo;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/6.11.1/msvc2022_64/include/QtCore" /external:I "C:/Qt/6.11.1/msvc2022_64/include" /external:I "C:/Qt/6.11.1/msvc2022_64/mkspecs/win32-msvc" -Zc:__cplusplus -utf-8</AdditionalOptions>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_RelWithDebInfo;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/6.7.2/msvc2019_64/include/QtCore" /external:I "C:/Qt/6.7.2/msvc2019_64/include" /external:I "C:/Qt/6.7.2/msvc2019_64/mkspecs/win32-msvc" -Zc:__cplusplus -utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <BufferSecurityCheck></BufferSecurityCheck>
@@ -291,10 +291,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_RelWithDebInfo;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;C:\Qt\6.11.1\msvc2022_64\include\QtCore;C:\Qt\6.11.1\msvc2022_64\include;C:\Qt\6.11.1\msvc2022_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_RelWithDebInfo;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;C:\Qt\6.7.2\msvc2019_64\include\QtCore;C:\Qt\6.7.2\msvc2019_64\include;C:\Qt\6.7.2\msvc2019_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\include_RelWithDebInfo;C:\laragon\www\NextJS\aster\core;C:\laragon\www\NextJS\aster\modules;C:\laragon\www\NextJS\aster\core\.;C:\laragon\www\NextJS\aster\third_party;C:\Qt\6.11.1\msvc2022_64\include\QtCore;C:\Qt\6.11.1\msvc2022_64\include;C:\Qt\6.11.1\msvc2022_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\include_RelWithDebInfo;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\.;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party;C:\Qt\6.7.2\msvc2019_64\include\QtCore;C:\Qt\6.7.2\msvc2019_64\include;C:\Qt\6.7.2\msvc2019_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -305,11 +305,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <UseUtf8Encoding>Always</UseUtf8Encoding>
       <Message>Automatic MOC and UIC for target core_lib</Message>
       <Command>setlocal
-cd C:\laragon\www\NextJS\aster\build\core
+cd C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core
 if %errorlevel% neq 0 goto :cmEnd
 C:
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen C:/laragon/www/NextJS/aster/build/core/CMakeFiles/core_lib_autogen.dir/AutogenInfo.json RelWithDebInfo
+"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/core/CMakeFiles/core_lib_autogen.dir/AutogenInfo.json RelWithDebInfo
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -323,11 +323,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </Lib>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\laragon\www\NextJS\aster\core\CMakeLists.txt">
+    <CustomBuild Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\CMakeLists.txt">
       <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/laragon/www/NextJS/aster/core/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/core/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/laragon/www/NextJS/aster -BC:/laragon/www/NextJS/aster/build --check-stamp-file C:/laragon/www/NextJS/aster/build/core/CMakeFiles/generate.stamp
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster -BC:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build --check-stamp-file C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/core/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -336,11 +336,11 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\laragon\www\NextJS\aster\build\core\CMakeFiles\generate.stamp</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/laragon/www/NextJS/aster/core/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/core/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/laragon/www/NextJS/aster -BC:/laragon/www/NextJS/aster/build --check-stamp-file C:/laragon/www/NextJS/aster/build/core/CMakeFiles/generate.stamp
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster -BC:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build --check-stamp-file C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/core/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -349,11 +349,11 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\laragon\www\NextJS\aster\build\core\CMakeFiles\generate.stamp</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/laragon/www/NextJS/aster/core/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/core/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/laragon/www/NextJS/aster -BC:/laragon/www/NextJS/aster/build --check-stamp-file C:/laragon/www/NextJS/aster/build/core/CMakeFiles/generate.stamp
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster -BC:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build --check-stamp-file C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/core/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -362,11 +362,11 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\laragon\www\NextJS\aster\build\core\CMakeFiles\generate.stamp</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/laragon/www/NextJS/aster/core/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/core/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/laragon/www/NextJS/aster -BC:/laragon/www/NextJS/aster/build --check-stamp-file C:/laragon/www/NextJS/aster/build/core/CMakeFiles/generate.stamp
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster -BC:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build --check-stamp-file C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/core/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -375,36 +375,36 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\laragon\www\NextJS\aster\build\core\CMakeFiles\generate.stamp</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\mocs_compilation_Debug.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\mocs_compilation_Debug.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\core\logging\Logger.cpp" />
-    <ClInclude Include="C:\laragon\www\NextJS\aster\core\logging\Logger.h" />
-    <ClCompile Include="C:\laragon\www\NextJS\aster\core\ipc\NamedPipe.cpp" />
-    <ClInclude Include="C:\laragon\www\NextJS\aster\core\ipc\NamedPipe.h" />
-    <ClCompile Include="C:\laragon\www\NextJS\aster\core\config\ConfigManager.cpp" />
-    <ClInclude Include="C:\laragon\www\NextJS\aster\core\config\ConfigManager.h" />
-    <ClCompile Include="C:\laragon\www\NextJS\aster\core\utils\LicensingManager.cpp" />
-    <ClInclude Include="C:\laragon\www\NextJS\aster\core\utils\LicensingManager.h" />
-    <ClCompile Include="C:\laragon\www\NextJS\aster\third_party\sqlite3.c" />
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\mocs_compilation_Release.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\logging\Logger.cpp" />
+    <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\logging\Logger.h" />
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\ipc\NamedPipe.cpp" />
+    <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\ipc\NamedPipe.h" />
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\config\ConfigManager.cpp" />
+    <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\config\ConfigManager.h" />
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\utils\LicensingManager.cpp" />
+    <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\utils\LicensingManager.h" />
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party\sqlite3.c" />
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\mocs_compilation_Release.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\mocs_compilation_MinSizeRel.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\mocs_compilation_MinSizeRel.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\mocs_compilation_RelWithDebInfo.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\mocs_compilation_RelWithDebInfo.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>
@@ -412,8 +412,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <ProjectReference Include="C:\laragon\www\NextJS\aster\build\ZERO_CHECK.vcxproj">
-      <Project>{77B39050-19E9-3028-B01E-D155DE394753}</Project>
+    <ProjectReference Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\ZERO_CHECK.vcxproj">
+      <Project>{2169BE0B-8906-3A65-890E-9B6F67FE6FA8}</Project>
       <Name>ZERO_CHECK</Name>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>

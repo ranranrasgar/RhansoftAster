@@ -2,10 +2,10 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>C:\laragon\www\NextJS\aster\build\x64\Release\ZERO_CHECK</FullPath>
+      <FullPath>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\x64\Release\ZERO_CHECK</FullPath>
     </ProjectOutput>
     <ProjectOutput>
-      <FullPath>C:\laragon\www\NextJS\aster\build\apps\gui\Release\multiseat_gui.exe</FullPath>
+      <FullPath>C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\apps\gui\Release\multiseat_gui.exe</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

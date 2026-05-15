@@ -1,0 +1,10 @@
+^C:\USERS\ALHAWARI\DOCUMENTS\RYZER\RHANSOFTASTER\APPS\SERVICE\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster -BC:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build --check-stamp-file C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/service/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

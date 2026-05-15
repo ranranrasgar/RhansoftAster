@@ -1,57 +1,57 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\mocs_compilation_Debug.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\mocs_compilation_Debug.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\core\logging\Logger.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\logging\Logger.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\core\ipc\NamedPipe.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\ipc\NamedPipe.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\core\config\ConfigManager.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\config\ConfigManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\core\utils\LicensingManager.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\utils\LicensingManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\third_party\sqlite3.c">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\third_party\sqlite3.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\mocs_compilation_Release.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\mocs_compilation_Release.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\mocs_compilation_MinSizeRel.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\mocs_compilation_MinSizeRel.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\laragon\www\NextJS\aster\build\core\core_lib_autogen\mocs_compilation_RelWithDebInfo.cpp">
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\core\core_lib_autogen\mocs_compilation_RelWithDebInfo.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\laragon\www\NextJS\aster\core\logging\Logger.h">
+    <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\logging\Logger.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="C:\laragon\www\NextJS\aster\core\ipc\NamedPipe.h">
+    <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\ipc\NamedPipe.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="C:\laragon\www\NextJS\aster\core\config\ConfigManager.h">
+    <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\config\ConfigManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="C:\laragon\www\NextJS\aster\core\utils\LicensingManager.h">
+    <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\utils\LicensingManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\laragon\www\NextJS\aster\core\CMakeLists.txt" />
+    <CustomBuild Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\core\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Header Files">
-      <UniqueIdentifier>{D32336C8-88CE-3E23-A2A5-90C7CBBD60B0}</UniqueIdentifier>
+      <UniqueIdentifier>{A183F4A6-ADD4-3BA1-BC0E-BC82CAD6C07E}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{ADE8BC8F-1184-3B9D-933E-C71020B623AA}</UniqueIdentifier>
+      <UniqueIdentifier>{9316596B-7F8D-3738-AC22-177C8A51E2E1}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

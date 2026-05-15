@@ -32,27 +32,25 @@ endif()
 
 # These are internal implementation details. They may be removed at any time.
 set(__QT_DEPLOY_SYSTEM_NAME "Windows")
-set(__QT_DEPLOY_SHARED_LIBRARY_SUFFIX ".dll")
 set(__QT_DEPLOY_IS_SHARED_LIBS_BUILD "ON")
-set(__QT_DEPLOY_TOOL "C:/Qt/6.11.1/msvc2022_64/bin/windeployqt.exe")
-set(__QT_DEPLOY_IMPL_DIR "C:/laragon/www/NextJS/aster/build/.qt")
+set(__QT_DEPLOY_TOOL "C:/Qt/6.7.2/msvc2019_64/bin/windeployqt.exe")
+set(__QT_DEPLOY_IMPL_DIR "C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/.qt")
 set(__QT_DEPLOY_VERBOSE "")
 set(__QT_CMAKE_EXPORT_NAMESPACE "Qt6")
-set(__QT_LIBINFIX "")
 set(__QT_DEPLOY_GENERATOR_IS_MULTI_CONFIG "1")
 set(__QT_DEPLOY_ACTIVE_CONFIG "Release")
 set(__QT_NO_CREATE_VERSIONLESS_FUNCTIONS "")
 set(__QT_DEFAULT_MAJOR_VERSION "6")
 set(__QT_DEPLOY_QT_ADDITIONAL_PACKAGES_PREFIX_PATH "")
-set(__QT_DEPLOY_QT_INSTALL_PREFIX "C:/Qt/6.11.1/msvc2022_64")
+set(__QT_DEPLOY_QT_INSTALL_PREFIX "C:/Qt/6.7.2/msvc2019_64")
 set(__QT_DEPLOY_QT_INSTALL_BINS "bin")
 set(__QT_DEPLOY_QT_INSTALL_DATA ".")
-set(__QT_DEPLOY_QT_INSTALL_DESCRIPTIONSDIR "modules")
-set(__QT_DEPLOY_QT_INSTALL_LIBEXECS "bin")
-set(__QT_DEPLOY_QT_INSTALL_PLUGINS "plugins")
-set(__QT_DEPLOY_QT_INSTALL_TRANSLATIONS "translations")
-set(__QT_DEPLOY_TARGET_QT_PATHS_PATH "C:/Qt/6.11.1/msvc2022_64/bin/qtpaths6.exe")
-set(__QT_DEPLOY_MUST_ADJUST_PLUGINS_RPATH "OFF")
+set(__QT_DEPLOY_QT_INSTALL_LIBEXECS "./bin")
+set(__QT_DEPLOY_QT_INSTALL_PLUGINS "./plugins")
+set(__QT_DEPLOY_QT_INSTALL_TRANSLATIONS "./translations")
+set(__QT_DEPLOY_TARGET_QT_PATHS_PATH "C:/Qt/6.7.2/msvc2019_64/bin/qtpaths6.exe")
+set(__QT_DEPLOY_PLUGINS "")
+set(__QT_DEPLOY_MUST_ADJUST_PLUGINS_RPATH "")
 set(__QT_DEPLOY_USE_PATCHELF "")
 set(__QT_DEPLOY_PATCHELF_EXECUTABLE "")
 set(__QT_DEPLOY_QT_IS_MULTI_CONFIG_BUILD_WITH_DEBUG "TRUE")
@@ -60,8 +58,8 @@ set(__QT_DEPLOY_QT_DEBUG_POSTFIX "d")
 
 # Define the CMake commands to be made available during deployment.
 set(__qt_deploy_support_files
-    "C:/laragon/www/NextJS/aster/build/.qt/QtDeployTargets-Release.cmake"
-    "C:/Qt/6.11.1/msvc2022_64/lib/cmake/Qt6Core/Qt6CoreDeploySupport.cmake"
+    "C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/.qt/QtDeployTargets-Release.cmake"
+    "C:/Qt/6.7.2/msvc2019_64/lib/cmake/Qt6Core/Qt6CoreDeploySupport.cmake"
 )
 foreach(__qt_deploy_support_file IN LISTS __qt_deploy_support_files)
     include("${__qt_deploy_support_file}")

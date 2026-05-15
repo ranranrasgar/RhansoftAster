@@ -1,0 +1,185 @@
+2026-05-14 21:10:25,564 - aqt.main - INFO - installer 3236 aqtinstall(aqt) v3.3.0 on Python 3.11.9 [CPython MSC v.1938 64 bit (AMD64)]
+2026-05-14 21:10:25,564 - aqt.helper - DEBUG - helper 3236 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/Updates.xml.sha256
+2026-05-14 21:10:28,537 - aqt.helper - DEBUG - helper 4368 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qtbase-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z.sha256
+2026-05-14 21:10:28,537 - aqt.helper - DEBUG - helper 4432 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qtdeclarative-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z.sha256
+2026-05-14 21:10:28,537 - aqt.helper - DEBUG - helper 8312 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qttools-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z.sha256
+2026-05-14 21:10:28,537 - aqt.helper - DEBUG - helper 16560 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qtsvg-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z.sha256
+2026-05-14 21:10:29,581 - aqt.helper - INFO - helper 4368 Downloading qtbase...
+2026-05-14 21:10:29,583 - aqt.helper - INFO - helper 4432 Downloading qtdeclarative...
+2026-05-14 21:10:29,583 - aqt.helper - INFO - helper 16560 Downloading qtsvg...
+2026-05-14 21:10:29,582 - aqt.installer - DEBUG - installer 4368 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qtbase-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z
+2026-05-14 21:10:29,583 - aqt.installer - DEBUG - installer 4432 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qtdeclarative-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z
+2026-05-14 21:10:29,583 - aqt.installer - DEBUG - installer 16560 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qtsvg-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z
+2026-05-14 21:10:29,612 - aqt.helper - INFO - helper 8312 Downloading qttools...
+2026-05-14 21:10:29,612 - aqt.installer - DEBUG - installer 8312 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qttools-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z
+2026-05-14 21:10:30,604 - aqt.helper - DEBUG - helper 16560 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qtsvg-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z
+2026-05-14 21:10:30,604 - aqt.helper - INFO - helper 16560 Redirected: mirror.ossplanet.net
+2026-05-14 21:10:30,615 - aqt.helper - DEBUG - helper 4368 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qtbase-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z
+2026-05-14 21:10:30,615 - aqt.helper - INFO - helper 4368 Redirected: mirror.ossplanet.net
+2026-05-14 21:10:30,615 - aqt.helper - DEBUG - helper 4432 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qtdeclarative-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z
+2026-05-14 21:10:30,616 - aqt.helper - INFO - helper 4432 Redirected: mirror.ossplanet.net
+2026-05-14 21:10:30,637 - aqt.helper - DEBUG - helper 8312 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qttools-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z
+2026-05-14 21:10:30,637 - aqt.helper - INFO - helper 8312 Redirected: mirror.ossplanet.net
+2026-05-14 21:10:32,553 - aqt.installer - INFO - installer 16560 Finished installation of qtsvg-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z in 4.01678300
+2026-05-14 21:10:32,562 - aqt.helper - DEBUG - helper 16560 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qttranslations-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z.sha256
+2026-05-14 21:10:33,681 - aqt.helper - INFO - helper 16560 Downloading qttranslations...
+2026-05-14 21:10:33,681 - aqt.installer - DEBUG - installer 16560 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qttranslations-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z
+2026-05-14 21:10:34,768 - aqt.helper - DEBUG - helper 16560 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335qttranslations-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z
+2026-05-14 21:10:34,768 - aqt.helper - INFO - helper 16560 Redirected: mirror.ossplanet.net
+2026-05-14 21:10:40,071 - aqt.installer - INFO - installer 8312 Finished installation of qttools-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z in 11.53553930
+2026-05-14 21:10:40,083 - aqt.helper - DEBUG - helper 8312 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335d3dcompiler_47-x64.7z.sha256
+2026-05-14 21:10:40,972 - aqt.installer - INFO - installer 16560 Finished installation of qttranslations-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z in 8.41133690
+2026-05-14 21:10:40,981 - aqt.helper - DEBUG - helper 16560 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335opengl32sw-64-mesa_11_2_2-signed_sha256.7z.sha256
+2026-05-14 21:10:41,074 - aqt.helper - INFO - helper 8312 Downloading d3dcompiler_47...
+2026-05-14 21:10:41,074 - aqt.installer - DEBUG - installer 8312 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335d3dcompiler_47-x64.7z
+2026-05-14 21:10:42,027 - aqt.helper - INFO - helper 16560 Downloading opengl32sw...
+2026-05-14 21:10:42,027 - aqt.installer - DEBUG - installer 16560 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335opengl32sw-64-mesa_11_2_2-signed_sha256.7z
+2026-05-14 21:10:42,110 - aqt.helper - DEBUG - helper 8312 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335d3dcompiler_47-x64.7z
+2026-05-14 21:10:42,110 - aqt.helper - INFO - helper 8312 Redirected: mirror.ossplanet.net
+2026-05-14 21:10:42,996 - aqt.helper - DEBUG - helper 16560 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_672/qt.qt6.672.win64_msvc2019_64/6.7.2-0-202406110335opengl32sw-64-mesa_11_2_2-signed_sha256.7z
+2026-05-14 21:10:42,996 - aqt.helper - INFO - helper 16560 Redirected: mirror.ossplanet.net
+2026-05-14 21:10:45,286 - aqt.installer - INFO - installer 8312 Finished installation of d3dcompiler_47-x64.7z in 5.20485950
+2026-05-14 21:10:48,000 - aqt.installer - INFO - installer 16560 Finished installation of opengl32sw-64-mesa_11_2_2-signed_sha256.7z in 7.02093950
+2026-05-14 21:10:50,530 - aqt.installer - INFO - installer 4368 Finished installation of qtbase-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z in 21.99365470
+2026-05-14 21:11:21,373 - aqt.installer - INFO - installer 4432 Finished installation of qtdeclarative-Windows-Windows_10_22H2-MSVC2019-Windows-Windows_10_22H2-X86_64.7z in 52.83634690
+2026-05-14 21:11:21,819 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\bin\qmake.exe
+2026-05-14 21:11:21,824 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Concurrent.prl
+2026-05-14 21:11:21,825 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Concurrentd.prl
+2026-05-14 21:11:21,825 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Core.prl
+2026-05-14 21:11:21,826 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Cored.prl
+2026-05-14 21:11:21,826 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6DBus.prl
+2026-05-14 21:11:21,826 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6DBusd.prl
+2026-05-14 21:11:21,826 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Designer.prl
+2026-05-14 21:11:21,827 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6DesignerComponents.prl
+2026-05-14 21:11:21,827 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6DesignerComponentsd.prl
+2026-05-14 21:11:21,827 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Designerd.prl
+2026-05-14 21:11:21,828 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6DeviceDiscoverySupport.prl
+2026-05-14 21:11:21,828 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6DeviceDiscoverySupportd.prl
+2026-05-14 21:11:21,829 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6EntryPoint.prl
+2026-05-14 21:11:21,829 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6EntryPointd.prl
+2026-05-14 21:11:21,829 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6ExampleIcons.prl
+2026-05-14 21:11:21,830 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6ExampleIconsd.prl
+2026-05-14 21:11:21,830 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6FbSupport.prl
+2026-05-14 21:11:21,830 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6FbSupportd.prl
+2026-05-14 21:11:21,830 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Gui.prl
+2026-05-14 21:11:21,831 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Guid.prl
+2026-05-14 21:11:21,831 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Help.prl
+2026-05-14 21:11:21,831 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Helpd.prl
+2026-05-14 21:11:21,831 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsAnimation.prl
+2026-05-14 21:11:21,832 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsAnimationd.prl
+2026-05-14 21:11:21,832 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsFolderListModel.prl
+2026-05-14 21:11:21,832 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsFolderListModeld.prl
+2026-05-14 21:11:21,832 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsQmlModels.prl
+2026-05-14 21:11:21,833 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsQmlModelsd.prl
+2026-05-14 21:11:21,833 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsSettings.prl
+2026-05-14 21:11:21,833 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsSettingsd.prl
+2026-05-14 21:11:21,834 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsSharedImage.prl
+2026-05-14 21:11:21,834 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsSharedImaged.prl
+2026-05-14 21:11:21,834 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsWavefrontMesh.prl
+2026-05-14 21:11:21,834 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6LabsWavefrontMeshd.prl
+2026-05-14 21:11:21,835 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Network.prl
+2026-05-14 21:11:21,835 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Networkd.prl
+2026-05-14 21:11:21,835 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6OpenGL.prl
+2026-05-14 21:11:21,835 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6OpenGLd.prl
+2026-05-14 21:11:21,836 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6OpenGLWidgets.prl
+2026-05-14 21:11:21,836 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6OpenGLWidgetsd.prl
+2026-05-14 21:11:21,836 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6PacketProtocol.prl
+2026-05-14 21:11:21,836 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6PacketProtocold.prl
+2026-05-14 21:11:21,837 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6PrintSupport.prl
+2026-05-14 21:11:21,837 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6PrintSupportd.prl
+2026-05-14 21:11:21,837 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Qml.prl
+2026-05-14 21:11:21,837 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlBuiltins.prl
+2026-05-14 21:11:21,838 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlBuiltinsd.prl
+2026-05-14 21:11:21,838 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlCompiler.prl
+2026-05-14 21:11:21,839 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlCompilerd.prl
+2026-05-14 21:11:21,839 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlCore.prl
+2026-05-14 21:11:21,839 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlCored.prl
+2026-05-14 21:11:21,839 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Qmld.prl
+2026-05-14 21:11:21,840 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlDebug.prl
+2026-05-14 21:11:21,840 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlDebugd.prl
+2026-05-14 21:11:21,840 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlDom.prl
+2026-05-14 21:11:21,841 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlDomd.prl
+2026-05-14 21:11:21,841 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlLocalStorage.prl
+2026-05-14 21:11:21,841 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlLocalStoraged.prl
+2026-05-14 21:11:21,841 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlLS.prl
+2026-05-14 21:11:21,940 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlLSd.prl
+2026-05-14 21:11:21,941 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlModels.prl
+2026-05-14 21:11:21,941 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlModelsd.prl
+2026-05-14 21:11:21,941 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlNetwork.prl
+2026-05-14 21:11:21,942 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlNetworkd.prl
+2026-05-14 21:11:21,942 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlToolingSettings.prl
+2026-05-14 21:11:21,942 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlToolingSettingsd.prl
+2026-05-14 21:11:21,942 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlTypeRegistrar.prl
+2026-05-14 21:11:21,943 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlTypeRegistrard.prl
+2026-05-14 21:11:21,943 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlWorkerScript.prl
+2026-05-14 21:11:21,943 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlWorkerScriptd.prl
+2026-05-14 21:11:21,943 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlXmlListModel.prl
+2026-05-14 21:11:21,944 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QmlXmlListModeld.prl
+2026-05-14 21:11:21,944 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Quick.prl
+2026-05-14 21:11:21,944 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2.prl
+2026-05-14 21:11:21,944 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Basic.prl
+2026-05-14 21:11:21,945 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Basicd.prl
+2026-05-14 21:11:21,945 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2BasicStyleImpl.prl
+2026-05-14 21:11:21,945 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2BasicStyleImpld.prl
+2026-05-14 21:11:21,946 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2d.prl
+2026-05-14 21:11:21,946 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Fusion.prl
+2026-05-14 21:11:21,947 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Fusiond.prl
+2026-05-14 21:11:21,947 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2FusionStyleImpl.prl
+2026-05-14 21:11:21,948 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2FusionStyleImpld.prl
+2026-05-14 21:11:21,948 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Imagine.prl
+2026-05-14 21:11:21,948 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Imagined.prl
+2026-05-14 21:11:21,949 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2ImagineStyleImpl.prl
+2026-05-14 21:11:21,949 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2ImagineStyleImpld.prl
+2026-05-14 21:11:21,949 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Impl.prl
+2026-05-14 21:11:21,950 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Impld.prl
+2026-05-14 21:11:21,950 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Material.prl
+2026-05-14 21:11:21,950 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Materiald.prl
+2026-05-14 21:11:22,008 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2MaterialStyleImpl.prl
+2026-05-14 21:11:22,013 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2MaterialStyleImpld.prl
+2026-05-14 21:11:22,013 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Universal.prl
+2026-05-14 21:11:22,013 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2Universald.prl
+2026-05-14 21:11:22,014 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2UniversalStyleImpl.prl
+2026-05-14 21:11:22,014 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2UniversalStyleImpld.prl
+2026-05-14 21:11:22,014 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2WindowsStyleImpl.prl
+2026-05-14 21:11:22,015 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControls2WindowsStyleImpld.prl
+2026-05-14 21:11:22,015 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControlsTestUtils.prl
+2026-05-14 21:11:22,015 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickControlsTestUtilsd.prl
+2026-05-14 21:11:22,015 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Quickd.prl
+2026-05-14 21:11:22,016 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickDialogs2.prl
+2026-05-14 21:11:22,017 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickDialogs2d.prl
+2026-05-14 21:11:22,017 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickDialogs2QuickImpl.prl
+2026-05-14 21:11:22,017 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickDialogs2QuickImpld.prl
+2026-05-14 21:11:22,018 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickDialogs2Utils.prl
+2026-05-14 21:11:22,018 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickDialogs2Utilsd.prl
+2026-05-14 21:11:22,018 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickEffects.prl
+2026-05-14 21:11:22,019 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickEffectsd.prl
+2026-05-14 21:11:22,019 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickLayouts.prl
+2026-05-14 21:11:22,019 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickLayoutsd.prl
+2026-05-14 21:11:22,019 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickParticles.prl
+2026-05-14 21:11:22,020 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickParticlesd.prl
+2026-05-14 21:11:22,020 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickShapes.prl
+2026-05-14 21:11:22,020 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickShapesd.prl
+2026-05-14 21:11:22,020 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickTemplates2.prl
+2026-05-14 21:11:22,021 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickTemplates2d.prl
+2026-05-14 21:11:22,021 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickTest.prl
+2026-05-14 21:11:22,021 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickTestd.prl
+2026-05-14 21:11:22,022 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickTestUtils.prl
+2026-05-14 21:11:22,022 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickTestUtilsd.prl
+2026-05-14 21:11:22,022 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickWidgets.prl
+2026-05-14 21:11:22,022 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6QuickWidgetsd.prl
+2026-05-14 21:11:22,023 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Sql.prl
+2026-05-14 21:11:22,023 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Sqld.prl
+2026-05-14 21:11:22,023 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Svg.prl
+2026-05-14 21:11:22,024 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Svgd.prl
+2026-05-14 21:11:22,024 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6SvgWidgets.prl
+2026-05-14 21:11:22,024 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6SvgWidgetsd.prl
+2026-05-14 21:11:22,025 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Test.prl
+2026-05-14 21:11:22,025 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Testd.prl
+2026-05-14 21:11:22,025 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6UiTools.prl
+2026-05-14 21:11:22,025 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6UiToolsd.prl
+2026-05-14 21:11:22,026 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Widgets.prl
+2026-05-14 21:11:22,026 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Widgetsd.prl
+2026-05-14 21:11:22,027 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Xml.prl
+2026-05-14 21:11:22,027 - aqt.updater - INFO - updater 3236 Patching C:\Qt\6.7.2\msvc2019_64\lib\Qt6Xmld.prl
+2026-05-14 21:11:22,027 - aqt.main - INFO - installer 3236 Finished installation
+2026-05-14 21:11:22,027 - aqt.main - INFO - installer 3236 Time elapsed: 56.46346700 second
