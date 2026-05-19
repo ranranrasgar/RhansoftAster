@@ -4,6 +4,30 @@
 
 namespace multiseat::modules::cursor {
 
+namespace {
+
+HWND resolveTargetAtPoint(POINT screenPt) {
+    HWND hWnd = WindowFromPoint(screenPt);
+    if (!hWnd) return nullptr;
+
+    HWND root = GetAncestor(hWnd, GA_ROOT);
+    if (!root) root = hWnd;
+
+    POINT clientPt = screenPt;
+    ScreenToClient(root, &clientPt);
+    HWND child = ChildWindowFromPointEx(root, clientPt, CWP_SKIPINVISIBLE);
+    return child ? child : root;
+}
+
+void postMouseButton(HWND target, UINT msg, WPARAM wParam, POINT screenPt) {
+    if (!target) return;
+    POINT clientPt = screenPt;
+    ScreenToClient(target, &clientPt);
+    PostMessage(target, msg, wParam, MAKELPARAM(clientPt.x, clientPt.y));
+}
+
+} // namespace
+
 CursorRenderer::CursorRenderer() {}
 CursorRenderer::~CursorRenderer() {}
 
@@ -30,14 +54,12 @@ void CursorRenderer::render(int x, int y) {
     if (!m_pRenderTarget) return;
 
     m_pRenderTarget->BeginDraw();
-    m_pRenderTarget->Clear(D2D1::ColorF(0, 0.0f)); // Transparent
+    m_pRenderTarget->Clear(D2D1::ColorF(0, 0.0f));
 
-    // Draw a simple triangle cursor
-    D2D1_POINT_2F p1 = D2D1::Point2F((float)x, (float)y);
-    D2D1_POINT_2F p2 = D2D1::Point2F((float)x + 15, (float)y + 10);
-    D2D1_POINT_2F p3 = D2D1::Point2F((float)x, (float)y + 20);
+    D2D1_POINT_2F p1 = D2D1::Point2F(static_cast<float>(x), static_cast<float>(y));
+    D2D1_POINT_2F p2 = D2D1::Point2F(static_cast<float>(x) + 15.0f, static_cast<float>(y) + 10.0f);
+    D2D1_POINT_2F p3 = D2D1::Point2F(static_cast<float>(x), static_cast<float>(y) + 20.0f);
 
-    // Simple line cursor for now
     m_pRenderTarget->DrawLine(p1, p2, m_pBrush.Get(), 2.0f);
     m_pRenderTarget->DrawLine(p2, p3, m_pBrush.Get(), 2.0f);
     m_pRenderTarget->DrawLine(p3, p1, m_pBrush.Get(), 2.0f);
@@ -47,9 +69,10 @@ void CursorRenderer::render(int x, int y) {
 
 void CursorRenderer::updatePosition(int x, int y, bool absolute) {
     if (absolute) {
-        // Map 0-65535 to confinement rect
         int width = m_confineRect.right - m_confineRect.left;
         int height = m_confineRect.bottom - m_confineRect.top;
+        if (width <= 0) width = 1;
+        if (height <= 0) height = 1;
         m_posX = m_confineRect.left + (x * width) / 65535;
         m_posY = m_confineRect.top + (y * height) / 65535;
     } else {
@@ -57,14 +80,12 @@ void CursorRenderer::updatePosition(int x, int y, bool absolute) {
         m_posY += y;
     }
 
-    // Clamp to confinement rect
     if (m_posX < m_confineRect.left) m_posX = m_confineRect.left;
     if (m_posX > m_confineRect.right) m_posX = m_confineRect.right;
     if (m_posY < m_confineRect.top) m_posY = m_confineRect.top;
     if (m_posY > m_confineRect.bottom) m_posY = m_confineRect.bottom;
 }
 
-// CursorWindow Implementation
 CursorWindow::CursorWindow(int workstationId) : m_wsId(workstationId) {}
 CursorWindow::~CursorWindow() {
     if (m_hWnd) DestroyWindow(m_hWnd);
@@ -72,14 +93,15 @@ CursorWindow::~CursorWindow() {
 
 bool CursorWindow::create(int x, int y, int width, int height) {
     const wchar_t* CLASS_NAME = L"MultiseatCursorWindow";
-    
+
     WNDCLASSW wc = {};
     wc.lpfnWndProc = WindowProc;
     wc.hInstance = GetModuleHandle(NULL);
     wc.lpszClassName = CLASS_NAME;
-    wc.hCursor = LoadCursor(NULL, IDC_ARROW);
-
     RegisterClassW(&wc);
+
+    m_monitorOriginX = x;
+    m_monitorOriginY = y;
 
     m_hWnd = CreateWindowExW(
         WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE,
@@ -91,18 +113,24 @@ bool CursorWindow::create(int x, int y, int width, int height) {
 
     if (!m_hWnd) return false;
 
-    // Set transparency
-    SetLayeredWindowAttributes(m_hWnd, 0, 255, LWA_ALPHA);
-    
+    SetLayeredWindowAttributes(m_hWnd, RGB(0, 0, 0), 0, LWA_COLORKEY);
+
     m_renderer.initialize(m_hWnd);
-    
+    RECT rc = { 0, 0, width, height };
+    setConfineRect(rc);
+
     ShowWindow(m_hWnd, SW_SHOW);
     return true;
 }
 
+POINT CursorWindow::getScreenPoint() const {
+    POINT pt = { m_renderer.getX(), m_renderer.getY() };
+    ClientToScreen(m_hWnd, &pt);
+    return pt;
+}
+
 void CursorWindow::updatePosition(int x, int y, bool absolute) {
     m_renderer.updatePosition(x, y, absolute);
-    // Redraw
     InvalidateRect(m_hWnd, NULL, FALSE);
 }
 
@@ -115,49 +143,71 @@ void CursorWindow::show(bool visible) {
 }
 
 void CursorWindow::handleInput(const multiseat::modules::input::InputEvent& event) {
-    if (event.type == multiseat::modules::input::DeviceType::Mouse) {
-        bool isAbsolute = (event.data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE) != 0;
-        updatePosition(event.data.mouse.lLastX, event.data.mouse.lLastY, isAbsolute);
+    if (event.type != multiseat::modules::input::DeviceType::Mouse) return;
 
-        if (event.data.mouse.usButtonFlags & RI_MOUSE_LEFT_BUTTON_DOWN) {
-            POINT pt = { m_renderer.getX(), m_renderer.getY() };
-            m_virtualFocus = WindowFromPoint(pt);
-            if (m_virtualFocus) {
-                POINT clientPt = pt;
-                ScreenToClient(m_virtualFocus, &clientPt);
-                PostMessage(m_virtualFocus, WM_LBUTTONDOWN, MK_LBUTTON, MAKELPARAM(clientPt.x, clientPt.y));
-            }
+    bool moved = (event.data.mouse.lLastX != 0 || event.data.mouse.lLastY != 0);
+    bool isAbsolute = (event.data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE) != 0;
+    if (moved) {
+        updatePosition(event.data.mouse.lLastX, event.data.mouse.lLastY, isAbsolute);
+    }
+
+    POINT screenPt = getScreenPoint();
+    const auto& mouse = event.data.mouse;
+
+    if (mouse.usButtonFlags & RI_MOUSE_LEFT_BUTTON_DOWN) {
+        m_virtualFocus = resolveTargetAtPoint(screenPt);
+        postMouseButton(m_virtualFocus, WM_LBUTTONDOWN, MK_LBUTTON, screenPt);
+    }
+    if (mouse.usButtonFlags & RI_MOUSE_LEFT_BUTTON_UP) {
+        postMouseButton(m_virtualFocus, WM_LBUTTONUP, 0, screenPt);
+    }
+    if (mouse.usButtonFlags & RI_MOUSE_RIGHT_BUTTON_DOWN) {
+        m_virtualFocus = resolveTargetAtPoint(screenPt);
+        postMouseButton(m_virtualFocus, WM_RBUTTONDOWN, MK_RBUTTON, screenPt);
+    }
+    if (mouse.usButtonFlags & RI_MOUSE_RIGHT_BUTTON_UP) {
+        postMouseButton(m_virtualFocus, WM_RBUTTONUP, 0, screenPt);
+    }
+    if (mouse.usButtonFlags & RI_MOUSE_MIDDLE_BUTTON_DOWN) {
+        m_virtualFocus = resolveTargetAtPoint(screenPt);
+        postMouseButton(m_virtualFocus, WM_MBUTTONDOWN, MK_MBUTTON, screenPt);
+    }
+    if (mouse.usButtonFlags & RI_MOUSE_MIDDLE_BUTTON_UP) {
+        postMouseButton(m_virtualFocus, WM_MBUTTONUP, 0, screenPt);
+    }
+    if (mouse.usButtonFlags & RI_MOUSE_WHEEL) {
+        if (!m_virtualFocus) {
+            m_virtualFocus = resolveTargetAtPoint(screenPt);
         }
-        if (event.data.mouse.usButtonFlags & RI_MOUSE_LEFT_BUTTON_UP) {
-            if (m_virtualFocus) {
-                POINT pt = { m_renderer.getX(), m_renderer.getY() };
-                POINT clientPt = pt;
-                ScreenToClient(m_virtualFocus, &clientPt);
-                PostMessage(m_virtualFocus, WM_LBUTTONUP, 0, MAKELPARAM(clientPt.x, clientPt.y));
-            }
+        if (m_virtualFocus) {
+            POINT clientPt = screenPt;
+            ScreenToClient(m_virtualFocus, &clientPt);
+            short wheelDelta = static_cast<short>(mouse.usButtonData);
+            PostMessage(m_virtualFocus, WM_MOUSEWHEEL, MAKEWPARAM(0, wheelDelta), MAKELPARAM(clientPt.x, clientPt.y));
         }
-        // Add more button handlers if needed...
+    }
+
+    if (moved && m_virtualFocus) {
+        POINT clientPt = screenPt;
+        ScreenToClient(m_virtualFocus, &clientPt);
+        PostMessage(m_virtualFocus, WM_MOUSEMOVE, 0, MAKELPARAM(clientPt.x, clientPt.y));
     }
 }
 
 LRESULT CALLBACK CursorWindow::WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
     CursorWindow* pThis = nullptr;
     if (uMsg == WM_NCCREATE) {
-        CREATESTRUCT* pCreate = (CREATESTRUCT*)lParam;
-        pThis = (CursorWindow*)pCreate->lpCreateParams;
-        SetWindowLongPtr(hWnd, GWLP_USERDATA, (LONG_PTR)pThis);
+        CREATESTRUCT* pCreate = reinterpret_cast<CREATESTRUCT*>(lParam);
+        pThis = reinterpret_cast<CursorWindow*>(pCreate->lpCreateParams);
+        SetWindowLongPtr(hWnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(pThis));
     } else {
-        pThis = (CursorWindow*)GetWindowLongPtr(hWnd, GWLP_USERDATA);
+        pThis = reinterpret_cast<CursorWindow*>(GetWindowLongPtr(hWnd, GWLP_USERDATA));
     }
 
-    if (pThis) {
-        switch (uMsg) {
-            case WM_PAINT: {
-                pThis->m_renderer.render(pThis->m_renderer.getX(), pThis->m_renderer.getY());
-                ValidateRect(hWnd, NULL);
-                return 0;
-            }
-        }
+    if (pThis && uMsg == WM_PAINT) {
+        pThis->m_renderer.render(pThis->m_renderer.getX(), pThis->m_renderer.getY());
+        ValidateRect(hWnd, NULL);
+        return 0;
     }
     return DefWindowProc(hWnd, uMsg, wParam, lParam);
 }
@@ -167,10 +217,18 @@ CursorManager& CursorManager::getInstance() {
     return instance;
 }
 
+void CursorManager::destroyAllCursors() {
+    m_cursors.clear();
+}
+
 void CursorManager::createCursor(int wsId, int x, int y, int w, int h) {
+    if (m_cursors.find(wsId) != m_cursors.end()) return;
     auto cursor = std::make_unique<CursorWindow>(wsId);
     if (cursor->create(x, y, w, h)) {
         m_cursors[wsId] = std::move(cursor);
+        multiseat::core::Logger::getInstance().info(
+            "Virtual cursor created for WS " + std::to_string(wsId) +
+            " at " + std::to_string(x) + "," + std::to_string(y));
     }
 }
 
@@ -187,6 +245,11 @@ HWND CursorManager::getVirtualFocus(int wsId) {
         return it->second->getVirtualFocus();
     }
     return nullptr;
+}
+
+CursorWindow* CursorManager::getCursor(int wsId) {
+    auto it = m_cursors.find(wsId);
+    return (it != m_cursors.end()) ? it->second.get() : nullptr;
 }
 
 } // namespace multiseat::modules::cursor

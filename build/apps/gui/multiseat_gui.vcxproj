@@ -143,6 +143,48 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
     </PreBuildEvent>
+    <PostBuildEvent>
+      <Message>Bundling binaries into Release folder	Deploying Qt runtime DLLs	Publishing full build to C:/multiseat_dist</Message>
+      <Command>setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/service/Debug/multiseat_service.exe C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Debug/multiseat_service.exe
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/emergency_stop/Debug/multiseat_kill.exe C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Debug/multiseat_kill.exe
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/logo-rhansoft.png C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Debug/logo-rhansoft.png
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/scripts/JALANKAN_RYZER.bat C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Debug/JALANKAN_RYZER.bat
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+setlocal
+C:\Qt\6.7.2\msvc2019_64\bin\windeployqt.exe --no-compiler-runtime --no-translations C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Debug/multiseat_gui.exe
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E rm -rf C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_directory C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Debug C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/scripts/JALANKAN_RYZER.bat C:/multiseat_dist/JALANKAN_RYZER.bat
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
     <Link>
       <AdditionalDependencies>C:\Qt\6.7.2\msvc2019_64\lib\Qt6Widgetsd.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6Guid.lib;..\..\modules\Debug\modules_lib.lib;d3d11.lib;dxgi.lib;dxguid.lib;d3d12.lib;..\..\core\Debug\core_lib.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6Cored.lib;mpr.lib;userenv.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6EntryPointd.lib;shell32.lib;User32.lib;Gdi32.lib;Ole32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -221,6 +263,48 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
     </PreBuildEvent>
+    <PostBuildEvent>
+      <Message>Bundling binaries into Release folder	Deploying Qt runtime DLLs	Publishing full build to C:/multiseat_dist</Message>
+      <Command>setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/service/Release/multiseat_service.exe C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Release/multiseat_service.exe
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/emergency_stop/Release/multiseat_kill.exe C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Release/multiseat_kill.exe
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/logo-rhansoft.png C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Release/logo-rhansoft.png
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/scripts/JALANKAN_RYZER.bat C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Release/JALANKAN_RYZER.bat
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+setlocal
+C:\Qt\6.7.2\msvc2019_64\bin\windeployqt.exe --no-compiler-runtime --no-translations C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Release/multiseat_gui.exe
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E rm -rf C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_directory C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/Release C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/scripts/JALANKAN_RYZER.bat C:/multiseat_dist/JALANKAN_RYZER.bat
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
     <Link>
       <AdditionalDependencies>C:\Qt\6.7.2\msvc2019_64\lib\Qt6Widgets.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6Gui.lib;..\..\modules\Release\modules_lib.lib;d3d11.lib;dxgi.lib;dxguid.lib;d3d12.lib;..\..\core\Release\core_lib.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6Core.lib;mpr.lib;userenv.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6EntryPoint.lib;shell32.lib;User32.lib;Gdi32.lib;Ole32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -299,6 +383,48 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
     </PreBuildEvent>
+    <PostBuildEvent>
+      <Message>Bundling binaries into Release folder	Deploying Qt runtime DLLs	Publishing full build to C:/multiseat_dist</Message>
+      <Command>setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/service/MinSizeRel/multiseat_service.exe C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/MinSizeRel/multiseat_service.exe
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/emergency_stop/MinSizeRel/multiseat_kill.exe C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/MinSizeRel/multiseat_kill.exe
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/logo-rhansoft.png C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/MinSizeRel/logo-rhansoft.png
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/scripts/JALANKAN_RYZER.bat C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/MinSizeRel/JALANKAN_RYZER.bat
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+setlocal
+C:\Qt\6.7.2\msvc2019_64\bin\windeployqt.exe --no-compiler-runtime --no-translations C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/MinSizeRel/multiseat_gui.exe
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E rm -rf C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_directory C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/MinSizeRel C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/scripts/JALANKAN_RYZER.bat C:/multiseat_dist/JALANKAN_RYZER.bat
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
     <Link>
       <AdditionalDependencies>C:\Qt\6.7.2\msvc2019_64\lib\Qt6Widgets.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6Gui.lib;..\..\modules\MinSizeRel\modules_lib.lib;d3d11.lib;dxgi.lib;dxguid.lib;d3d12.lib;..\..\core\MinSizeRel\core_lib.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6Core.lib;mpr.lib;userenv.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6EntryPoint.lib;shell32.lib;User32.lib;Gdi32.lib;Ole32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -376,6 +502,48 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
     </PreBuildEvent>
+    <PostBuildEvent>
+      <Message>Bundling binaries into Release folder	Deploying Qt runtime DLLs	Publishing full build to C:/multiseat_dist</Message>
+      <Command>setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/service/RelWithDebInfo/multiseat_service.exe C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/RelWithDebInfo/multiseat_service.exe
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/emergency_stop/RelWithDebInfo/multiseat_kill.exe C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/RelWithDebInfo/multiseat_kill.exe
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/logo-rhansoft.png C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/RelWithDebInfo/logo-rhansoft.png
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/scripts/JALANKAN_RYZER.bat C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/RelWithDebInfo/JALANKAN_RYZER.bat
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+setlocal
+C:\Qt\6.7.2\msvc2019_64\bin\windeployqt.exe --no-compiler-runtime --no-translations C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/RelWithDebInfo/multiseat_gui.exe
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E rm -rf C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_directory C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/RelWithDebInfo C:/multiseat_dist
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/scripts/JALANKAN_RYZER.bat C:/multiseat_dist/JALANKAN_RYZER.bat
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
     <Link>
       <AdditionalDependencies>C:\Qt\6.7.2\msvc2019_64\lib\Qt6Widgets.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6Gui.lib;..\..\modules\RelWithDebInfo\modules_lib.lib;d3d11.lib;dxgi.lib;dxguid.lib;d3d12.lib;..\..\core\RelWithDebInfo\core_lib.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6Core.lib;mpr.lib;userenv.lib;C:\Qt\6.7.2\msvc2019_64\lib\Qt6EntryPoint.lib;shell32.lib;User32.lib;Gdi32.lib;Ole32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -489,6 +657,14 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ProjectReference Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\modules\modules_lib.vcxproj">
       <Project>{851D122D-50A0-3B63-A91D-2E94D12BFAE9}</Project>
       <Name>modules_lib</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\apps\emergency_stop\multiseat_kill.vcxproj">
+      <Project>{FA65AAD4-3187-3342-97F2-4EDEFAC52EA3}</Project>
+      <Name>multiseat_kill</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\apps\service\multiseat_service.vcxproj">
+      <Project>{23E3BC06-4FB5-3E94-9BC3-FFC51783C865}</Project>
+      <Name>multiseat_service</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

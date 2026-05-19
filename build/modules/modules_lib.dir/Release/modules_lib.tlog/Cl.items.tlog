@@ -3,6 +3,7 @@ C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\input\InputManager.cpp;C
 C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\input\InputRouter.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\modules\modules_lib.dir\Release\InputRouter.obj
 C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\cursor\CursorManager.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\modules\modules_lib.dir\Release\CursorManager.obj
 C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\session\SessionManager.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\modules\modules_lib.dir\Release\SessionManager.obj
+C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\session\SeatSessionManager.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\modules\modules_lib.dir\Release\SeatSessionManager.obj
 C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\session\DesktopManager.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\modules\modules_lib.dir\Release\DesktopManager.obj
 C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\audio\AudioManager.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\modules\modules_lib.dir\Release\AudioManager.obj
 C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\performance\PerformanceManager.cpp;C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\build\modules\modules_lib.dir\Release\PerformanceManager.obj

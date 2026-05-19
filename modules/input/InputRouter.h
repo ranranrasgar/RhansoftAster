@@ -25,7 +25,8 @@ class InputRouter {
 public:
     static InputRouter& getInstance();
 
-    // Mapping management
+    // Mapping management (path-based for stable ASTER-style routing)
+    void assignDevicePathToWorkstation(const std::wstring& devicePath, int workstationId);
     void assignDeviceToWorkstation(HANDLE hDevice, int workstationId);
     int getWorkstationId(HANDLE hDevice);
 
@@ -39,7 +40,8 @@ public:
 private:
     InputRouter() = default;
     
-    std::map<HANDLE, int> m_deviceMap; // hDevice -> WorkstationID
+    std::map<std::wstring, int> m_pathMap;
+    std::map<HANDLE, int> m_deviceMap;
     std::mutex m_mutex;
     InputCallback m_callback;
 };

@@ -395,6 +395,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\cursor\CursorManager.h" />
     <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\session\SessionManager.cpp" />
     <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\session\SessionManager.h" />
+    <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\session\SeatSessionManager.cpp" />
+    <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\session\SeatSessionManager.h" />
     <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\session\DesktopManager.cpp" />
     <ClInclude Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\session\DesktopManager.h" />
     <ClCompile Include="C:\Users\ALHAWARI\Documents\RyzeR\RhansoftAster\modules\audio\AudioManager.cpp" />

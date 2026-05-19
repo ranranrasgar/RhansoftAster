@@ -30,12 +30,13 @@ public:
     static std::vector<MouseInfo> enumerateMice();
     
     // Register for raw input (needed for Phase 5)
-    static bool registerDevices(HWND hWnd);
+    static bool registerDevices(HWND hWnd, DWORD flags = RIDEV_INPUTSINK | RIDEV_NOLEGACY);
 
     // Global Hooks
     static void startHooks();
     static void stopHooks();
     static void setHooksActive(bool active);
+    static bool isHooksActive();
 };
 
 } // namespace multiseat::modules::input

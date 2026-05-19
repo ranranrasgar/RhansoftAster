@@ -58,6 +58,12 @@
 			null
 		],
 		[
+			"C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/modules/session/SeatSessionManager.h",
+			"MU",
+			"ZNMSKYHDQK/moc_SeatSessionManager.cpp",
+			null
+		],
+		[
 			"C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/modules/session/SessionManager.h",
 			"MU",
 			"ZNMSKYHDQK/moc_SessionManager.cpp",
@@ -236,6 +242,11 @@
 		],
 		[
 			"C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/modules/session/DesktopManager.cpp",
+			"MU",
+			null
+		],
+		[
+			"C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/modules/session/SeatSessionManager.cpp",
 			"MU",
 			null
 		],

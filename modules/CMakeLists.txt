@@ -9,6 +9,8 @@ add_library(modules_lib STATIC
     cursor/CursorManager.h
     session/SessionManager.cpp
     session/SessionManager.h
+    session/SeatSessionManager.cpp
+    session/SeatSessionManager.h
     session/DesktopManager.cpp
     session/DesktopManager.h
     audio/AudioManager.cpp

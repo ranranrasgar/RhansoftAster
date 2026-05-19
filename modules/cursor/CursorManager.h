@@ -30,7 +30,7 @@ private:
 
     int m_posX = 100;
     int m_posY = 100;
-    RECT m_confineRect = { -10000, -10000, 10000, 10000 };
+    RECT m_confineRect = { 0, 0, 0, 0 };
 };
 
 class CursorWindow {
@@ -44,6 +44,11 @@ public:
     void show(bool visible);
     void handleInput(const multiseat::modules::input::InputEvent& event);
     HWND getVirtualFocus() const { return m_virtualFocus; }
+    HWND getHWnd() const { return m_hWnd; }
+    int getX() const { return m_renderer.getX(); }
+    int getY() const { return m_renderer.getY(); }
+    POINT getScreenPoint() const;
+    void setVirtualFocus(HWND hwnd) { m_virtualFocus = hwnd; }
 
 private:
     static LRESULT CALLBACK WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
@@ -51,6 +56,8 @@ private:
     HWND m_hWnd = nullptr;
     HWND m_virtualFocus = nullptr;
     int m_wsId;
+    int m_monitorOriginX = 0;
+    int m_monitorOriginY = 0;
     CursorRenderer m_renderer;
 };
 
@@ -58,8 +65,10 @@ class CursorManager {
 public:
     static CursorManager& getInstance();
     void createCursor(int wsId, int x, int y, int w, int h);
+    void destroyAllCursors();
     void handleInput(int wsId, const multiseat::modules::input::InputEvent& event);
     HWND getVirtualFocus(int wsId);
+    CursorWindow* getCursor(int wsId);
 
 private:
     CursorManager() = default;

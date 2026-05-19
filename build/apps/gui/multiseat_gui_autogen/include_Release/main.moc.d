@@ -1,4 +1,5 @@
 C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/multiseat_gui_autogen/include_Release/main.moc: C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/apps/gui/main.cpp \
+  C:/Qt/6.7.2/msvc2019_64/include/QtCore/QDateTime \
   C:/Qt/6.7.2/msvc2019_64/include/QtCore/QDir \
   C:/Qt/6.7.2/msvc2019_64/include/QtCore/QElapsedTimer \
   C:/Qt/6.7.2/msvc2019_64/include/QtCore/QFile \
@@ -175,6 +176,7 @@ C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/multiseat_gui_aut
   C:/Qt/6.7.2/msvc2019_64/include/QtGui/QPainter \
   C:/Qt/6.7.2/msvc2019_64/include/QtGui/QPainterPath \
   C:/Qt/6.7.2/msvc2019_64/include/QtGui/QPixmap \
+  C:/Qt/6.7.2/msvc2019_64/include/QtGui/QScreen \
   C:/Qt/6.7.2/msvc2019_64/include/QtGui/QTransform \
   C:/Qt/6.7.2/msvc2019_64/include/QtGui/qaction.h \
   C:/Qt/6.7.2/msvc2019_64/include/QtGui/qbitmap.h \
@@ -222,6 +224,7 @@ C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/multiseat_gui_aut
   C:/Qt/6.7.2/msvc2019_64/include/QtGui/qwindowdefs.h \
   C:/Qt/6.7.2/msvc2019_64/include/QtGui/qwindowdefs_win.h \
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/QApplication \
+  C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/QCheckBox \
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/QDialog \
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/QFileDialog \
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/QFrame \
@@ -247,6 +250,7 @@ C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/multiseat_gui_aut
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/qabstractslider.h \
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/qapplication.h \
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/qboxlayout.h \
+  C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/qcheckbox.h \
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/qdialog.h \
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/qfiledialog.h \
@@ -272,7 +276,9 @@ C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/build/apps/gui/multiseat_gui_aut
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/qtwidgetsexports.h \
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/qtwidgetsglobal.h \
   C:/Qt/6.7.2/msvc2019_64/include/QtWidgets/qwidget.h \
+  C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/core/RyzerProtocol.h \
   C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/modules/audio/AudioManager.h \
   C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/modules/input/InputManager.h \
   C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/modules/monitor/MonitorManager.h \
+  C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/modules/session/SeatSessionManager.h \
   C:/Users/ALHAWARI/Documents/RyzeR/RhansoftAster/modules/session/SessionManager.h

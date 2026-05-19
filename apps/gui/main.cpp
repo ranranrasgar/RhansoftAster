@@ -21,7 +21,9 @@
 #include <QtCore/QVector>
 #include <QtCore/QDir>
 #include <QtCore/QTextStream>
+#include <QtCore/QDateTime>
 #include <QtGui/QDrag>
+#include <QtGui/QScreen>
 #include <QtCore/QElapsedTimer>
 #include <QtGui/QIcon>
 #include <QtGui/QMouseEvent>
@@ -49,11 +51,14 @@
 #include <QtWidgets/QSystemTrayIcon>
 #include <QtWidgets/QMenu>
 #include <QtWidgets/QFileDialog>
+#include <QtWidgets/QCheckBox>
 
 #include "../../modules/audio/AudioManager.h"
 #include "../../modules/input/InputManager.h"
 #include "../../modules/monitor/MonitorManager.h"
 #include "../../modules/session/SessionManager.h"
+#include "../../modules/session/SeatSessionManager.h"
+#include "../../core/RyzerProtocol.h"
 
 using namespace Qt;
 namespace ms_input = multiseat::modules::input;
@@ -170,6 +175,436 @@ private:
     QVBoxLayout* m_l; QLabel* m_ph;
 };
 
+class WorkstationShell : public QWidget {
+    Q_OBJECT
+public:
+    WorkstationShell(int wsId, QScreen* screen, const QString& username, const QString& password, QWidget* parent = nullptr)
+        : QWidget(parent), m_wsId(wsId), m_screen(screen), m_username(username), m_password(password), m_locked(true) {
+        
+        setWindowFlags(Qt::FramelessWindowHint | Qt::Window);
+        setAttribute(Qt::WA_DeleteOnClose, false);
+        
+        if (m_screen) {
+            setGeometry(m_screen->geometry());
+        }
+        
+        auto* mainLayout = new QVBoxLayout(this);
+        mainLayout->setContentsMargins(0, 0, 0, 0);
+        mainLayout->setSpacing(0);
+        
+        m_bgFrame = new QFrame(this);
+        m_bgFrame->setObjectName("bgFrame");
+        m_bgFrame->setStyleSheet(
+            "#bgFrame {"
+            "  background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #08080c, stop:0.5 #0d0d13, stop:1 #151522);"
+            "}"
+        );
+        auto* bgLayout = new QVBoxLayout(m_bgFrame);
+        bgLayout->setContentsMargins(0, 0, 0, 0);
+        bgLayout->setSpacing(0);
+        mainLayout->addWidget(m_bgFrame);
+        
+        setupLockWidget();
+        setupDashboardWidget();
+        
+        bgLayout->addWidget(m_lockWidget);
+        bgLayout->addWidget(m_dashWidget);
+        
+        auto* clockTimer = new QTimer(this);
+        connect(clockTimer, &QTimer::timeout, this, &WorkstationShell::updateClock);
+        clockTimer->start(1000);
+        updateClock();
+        
+        setLocked(true);
+    }
+    
+    void setLocked(bool locked) {
+        m_locked = locked;
+        if (m_locked) {
+            if (m_screen) {
+                setGeometry(m_screen->geometry());
+            }
+            setWindowFlags(Qt::FramelessWindowHint | Qt::Window | Qt::WindowStaysOnTopHint);
+            m_lockWidget->show();
+            m_dashWidget->hide();
+            m_passEdit->clear();
+            m_passEdit->setFocus();
+            m_errLabel->hide();
+            
+            if (m_username.isEmpty()) {
+                m_passEdit->setEnabled(false);
+                m_errLabel->setText("Set username Windows seat ini di tab Settings (contoh: Ryzer_WS2)");
+                m_errLabel->show();
+            } else {
+                m_passEdit->setEnabled(true);
+                m_errLabel->hide();
+            }
+            
+            show();
+            raise();
+            activateWindow();
+        } else {
+            // Setelah login Windows: sembunyikan overlay agar desktop seat bebas dipakai (ASTER-style)
+            hide();
+        }
+    }
+    
+private slots:
+    void attemptLogin() {
+        QString user = m_username.trimmed();
+        QString pass = m_passEdit->text();
+        if (user.isEmpty()) {
+            m_errLabel->setText("Username Windows belum diatur di Settings!");
+            m_errLabel->show();
+            return;
+        }
+        if (pass.isEmpty()) {
+            m_errLabel->setText("Masukkan password Windows seat ini.");
+            m_errLabel->show();
+            return;
+        }
+
+        if (!ms_session::SeatSessionManager::validateWindowsCredentials(user.toStdWString(), pass.toStdWString())) {
+            m_errLabel->setText("Login Windows gagal. Periksa username/password akun seat.");
+            m_errLabel->show();
+            m_passEdit->selectAll();
+            m_passEdit->setFocus();
+            return;
+        }
+
+        ms_session::SeatSessionManager::getInstance().setLoggedIn(m_wsId, user.toStdWString(), true);
+        HWND svc = FindWindowA("RyzerServiceSink", "InputSink");
+        if (svc) {
+            PostMessageA(svc, WM_RYZER_WS_LOGIN, static_cast<WPARAM>(m_wsId), 1);
+        }
+        setLocked(false);
+    }
+    
+    void signOut() {
+        if (QMessageBox::question(this, "Sign Out", "Keluar dari seat ini dan kunci workstation?", QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes) {
+            QString user = m_username.trimmed();
+            if (!user.isEmpty()) {
+                QProcess::execute(QString("taskkill /F /FI \"USERNAME eq %1\"").arg(user));
+            }
+            ms_session::SeatSessionManager::getInstance().setLoggedIn(m_wsId, user.toStdWString(), false);
+            HWND svc = FindWindowA("RyzerServiceSink", "InputSink");
+            if (svc) PostMessageA(svc, WM_RYZER_WS_LOGIN, static_cast<WPARAM>(m_wsId), 0);
+            setLocked(true);
+        }
+    }
+    
+    void updateClock() {
+        QDateTime now = QDateTime::currentDateTime();
+        m_lockTime->setText(now.toString("hh:mm:ss"));
+        m_lockDate->setText(now.toString("dddd, d MMMM yyyy"));
+        m_dashClock->setText(now.toString("hh:mm  |  dddd, d MMMM"));
+    }
+    
+private:
+    void setupLockWidget() {
+        m_lockWidget = new QWidget(this);
+        auto* layout = new QVBoxLayout(m_lockWidget);
+        layout->setContentsMargins(50, 50, 50, 50);
+        layout->setAlignment(Qt::AlignCenter);
+        
+        m_lockTime = new QLabel(this);
+        m_lockTime->setStyleSheet("font-size: 80px; font-weight: 200; color: #ffffff; font-family: 'Segoe UI Light', 'Helvetica Neue'; background: transparent;");
+        m_lockTime->setAlignment(Qt::AlignCenter);
+        layout->addWidget(m_lockTime);
+        
+        m_lockDate = new QLabel(this);
+        m_lockDate->setStyleSheet("font-size: 18px; color: #888899; margin-bottom: 50px; font-weight: 400; background: transparent;");
+        m_lockDate->setAlignment(Qt::AlignCenter);
+        layout->addWidget(m_lockDate);
+        
+        auto* card = new QFrame(this);
+        card->setFixedWidth(380);
+        card->setMinimumHeight(350);
+        card->setStyleSheet(
+            "QFrame {"
+            "  background-color: rgba(30, 30, 45, 0.65);"
+            "  border: 1px solid rgba(255, 23, 68, 0.15);"
+            "  border-radius: 16px;"
+            "}"
+        );
+        auto* cardLayout = new QVBoxLayout(card);
+        cardLayout->setContentsMargins(35, 40, 35, 40);
+        cardLayout->setSpacing(20);
+        
+        auto* avatar = new QLabel("👤", card);
+        avatar->setStyleSheet("font-size: 48px; background: transparent; border: none; color: #ff1744;");
+        avatar->setAlignment(Qt::AlignCenter);
+        cardLayout->addWidget(avatar);
+        
+        auto* title = new QLabel(QString("RYZER WORKSTATION %1").arg(m_wsId), card);
+        title->setStyleSheet("font-size: 14px; font-weight: 900; color: #ff1744; letter-spacing: 2px; background: transparent; border: none;");
+        title->setAlignment(Qt::AlignCenter);
+        cardLayout->addWidget(title);
+        
+        auto* userLabel = new QLabel(QString("Windows Account: %1").arg(m_username), card);
+        userLabel->setStyleSheet("font-size: 12px; color: #aaa; background: transparent; border: none;");
+        userLabel->setAlignment(Qt::AlignCenter);
+        cardLayout->addWidget(userLabel);
+        
+        cardLayout->addSpacing(10);
+        
+        m_passEdit = new QLineEdit(card);
+        m_passEdit->setEchoMode(QLineEdit::Password);
+        m_passEdit->setPlaceholderText("Enter Password");
+        m_passEdit->setStyleSheet(
+            "QLineEdit {"
+            "  background: rgba(20, 20, 30, 0.8);"
+            "  color: white;"
+            "  border: 1px solid #333;"
+            "  border-radius: 8px;"
+            "  padding: 10px;"
+            "  font-size: 13px;"
+            "}"
+            "QLineEdit:focus {"
+            "  border: 1px solid #ff1744;"
+            "}"
+        );
+        connect(m_passEdit, &QLineEdit::returnPressed, this, &WorkstationShell::attemptLogin);
+        cardLayout->addWidget(m_passEdit);
+        
+        m_errLabel = new QLabel(card);
+        m_errLabel->setStyleSheet("color: #ff1744; font-size: 11px; font-weight: bold; background: transparent; border: none;");
+        m_errLabel->setAlignment(Qt::AlignCenter);
+        m_errLabel->hide();
+        cardLayout->addWidget(m_errLabel);
+        
+        auto* loginBtn = new QPushButton("SIGN IN", card);
+        loginBtn->setStyleSheet(
+            "QPushButton {"
+            "  background: #ff1744;"
+            "  color: white;"
+            "  border: none;"
+            "  border-radius: 8px;"
+            "  padding: 12px;"
+            "  font-weight: bold;"
+            "  font-size: 13px;"
+            "  letter-spacing: 1px;"
+            "}"
+            "QPushButton:hover {"
+            "  background: #ff3d00;"
+            "}"
+            "QPushButton:pressed {"
+            "  background: #d50000;"
+            "}"
+        );
+        connect(loginBtn, &QPushButton::clicked, this, &WorkstationShell::attemptLogin);
+        cardLayout->addWidget(loginBtn);
+        
+        layout->addWidget(card);
+    }
+    
+    void setupDashboardWidget() {
+        m_dashWidget = new QWidget(this);
+        auto* layout = new QVBoxLayout(m_dashWidget);
+        layout->setContentsMargins(40, 40, 40, 40);
+        
+        auto* topBar = new QHBoxLayout();
+        
+        auto* wsTitle = new QLabel(QString("🖥️ WORKSTATION %1").arg(m_wsId), m_dashWidget);
+        wsTitle->setStyleSheet("font-size: 22px; font-weight: 900; color: white; background: transparent;");
+        topBar->addWidget(wsTitle);
+        
+        topBar->addStretch();
+        
+        m_dashClock = new QLabel(m_dashWidget);
+        m_dashClock->setStyleSheet("font-size: 18px; font-weight: bold; color: #888899; background: transparent;");
+        topBar->addWidget(m_dashClock);
+        
+        topBar->addSpacing(30);
+        
+        auto* signOutBtn = new QPushButton("🔒 LOCK / SIGN OUT", m_dashWidget);
+        signOutBtn->setFixedSize(160, 36);
+        signOutBtn->setStyleSheet(
+            "QPushButton {"
+            "  background: transparent;"
+            "  color: #ff1744;"
+            "  border: 1px solid #ff1744;"
+            "  border-radius: 18px;"
+            "  font-weight: bold;"
+            "  font-size: 11px;"
+            "}"
+            "QPushButton:hover {"
+            "  background: #ff1744;"
+            "  color: white;"
+            "}"
+        );
+        connect(signOutBtn, &QPushButton::clicked, this, &WorkstationShell::signOut);
+        topBar->addWidget(signOutBtn);
+        
+        layout->addLayout(topBar);
+        layout->addSpacing(40);
+        
+        auto* mainGrid = new QGridLayout();
+        mainGrid->setSpacing(30);
+        
+        auto* appBox = new QFrame(m_dashWidget);
+        appBox->setStyleSheet(
+            "QFrame {"
+            "  background-color: rgba(20, 20, 30, 0.7);"
+            "  border: 1px solid #222;"
+            "  border-radius: 12px;"
+            "}"
+        );
+        auto* appLayout = new QVBoxLayout(appBox);
+        appLayout->setContentsMargins(30, 30, 30, 30);
+        appLayout->setSpacing(20);
+        
+        auto* appTitle = new QLabel("UNIVERSAL APPLICATION LAUNCHER", appBox);
+        appTitle->setStyleSheet("font-size: 14px; font-weight: bold; color: #ff1744; border: none; background: transparent;");
+        appLayout->addWidget(appTitle);
+        
+        auto* btnChrome = new QPushButton("  🚀  Google Chrome", appBox);
+        btnChrome->setMinimumHeight(50);
+        btnChrome->setStyleSheet(
+            "QPushButton {"
+            "  background: #181822;"
+            "  color: white;"
+            "  border: 1px solid #333;"
+            "  border-radius: 8px;"
+            "  text-align: left;"
+            "  padding-left: 20px;"
+            "  font-weight: bold;"
+            "}"
+            "QPushButton:hover {"
+            "  border: 1px solid #ff1744;"
+            "  background: #20202d;"
+            "}"
+        );
+        connect(btnChrome, &QPushButton::clicked, [this](){
+            launchApp(L"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe");
+        });
+        appLayout->addWidget(btnChrome);
+        
+        auto* btnVSCode = new QPushButton("  💻  Visual Studio Code", appBox);
+        btnVSCode->setMinimumHeight(50);
+        btnVSCode->setStyleSheet(
+            "QPushButton {"
+            "  background: #181822;"
+            "  color: white;"
+            "  border: 1px solid #333;"
+            "  border-radius: 8px;"
+            "  text-align: left;"
+            "  padding-left: 20px;"
+            "  font-weight: bold;"
+            "}"
+            "QPushButton:hover {"
+            "  border: 1px solid #ff1744;"
+            "  background: #20202d;"
+            "}"
+        );
+        connect(btnVSCode, &QPushButton::clicked, [this](){
+            std::wstring usernameEnv = QString::fromLocal8Bit(qgetenv("USERNAME")).toStdWString();
+            std::wstring path = L"C:\\Users\\" + usernameEnv + L"\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe";
+            launchApp(path);
+        });
+        appLayout->addWidget(btnVSCode);
+        
+        auto* btnCustom = new QPushButton("  📁  Launch Custom Program (.exe)...", appBox);
+        btnCustom->setMinimumHeight(50);
+        btnCustom->setStyleSheet(
+            "QPushButton {"
+            "  background: #181822;"
+            "  color: #ff1744;"
+            "  border: 1px solid #ff1744;"
+            "  border-radius: 8px;"
+            "  text-align: left;"
+            "  padding-left: 20px;"
+            "  font-weight: bold;"
+            "}"
+            "QPushButton:hover {"
+            "  background: #ff1744;"
+            "  color: white;"
+            "}"
+        );
+        connect(btnCustom, &QPushButton::clicked, [this](){
+            QString file = QFileDialog::getOpenFileName(this, "Select Executable for Workstation", "C:\\", "Executables (*.exe)");
+            if (!file.isEmpty()) {
+                launchApp(file.toStdWString());
+            }
+        });
+        appLayout->addWidget(btnCustom);
+        
+        appLayout->addStretch();
+        mainGrid->addWidget(appBox, 0, 0, 1, 1);
+        
+        auto* infoBox = new QFrame(m_dashWidget);
+        infoBox->setStyleSheet(
+            "QFrame {"
+            "  background-color: rgba(20, 20, 30, 0.7);"
+            "  border: 1px solid #222;"
+            "  border-radius: 12px;"
+            "}"
+        );
+        auto* infoLayout = new QVBoxLayout(infoBox);
+        infoLayout->setContentsMargins(30, 30, 30, 30);
+        infoLayout->setSpacing(15);
+        
+        auto* infoTitle = new QLabel("WORKSTATION PROPERTIES", infoBox);
+        infoTitle->setStyleSheet("font-size: 14px; font-weight: bold; color: #4caf50; border: none; background: transparent;");
+        infoLayout->addWidget(infoTitle);
+        
+        auto* infoDesc = new QLabel(
+            "<b>Secure OS-Level Isolation</b><br><br>"
+            "This workstation runs on isolated hardware channels routed directly to this display.<br><br>"
+            "All applications launched above execute under a dedicated secure Windows account user profile. Your browsing history, desktop files, and application data are strictly private and isolated from other seats.<br><br>"
+            "<b>Hardware Status:</b> <font color='#4caf50'>ACTIVE</font><br>"
+            "<b>Assigned Display:</b> " + (m_screen ? m_screen->name() : "N/A"),
+            infoBox
+        );
+        infoDesc->setStyleSheet("color: #bbb; font-size: 12px; line-height: 160%; border: none; background: transparent;");
+        infoDesc->setWordWrap(true);
+        infoLayout->addWidget(infoDesc);
+        
+        infoLayout->addStretch();
+        mainGrid->addWidget(infoBox, 0, 1, 1, 1);
+        
+        layout->addLayout(mainGrid);
+        layout->addStretch();
+        
+        auto* footer = new QLabel("RyzeR MultiSeat Pro Engine • Schools LABS-IT-AL-HAWARI Edition", m_dashWidget);
+        footer->setStyleSheet("color: #444; font-size: 10px; font-weight: bold; background: transparent;");
+        footer->setAlignment(Qt::AlignCenter);
+        layout->addWidget(footer);
+    }
+    
+    void launchApp(const std::wstring& path) {
+        if (!QFile::exists(QString::fromStdWString(path))) {
+            QMessageBox::warning(this, "Aplikasi Tidak Ditemukan", QString("Program tidak ditemukan di:\n%1").arg(QString::fromStdWString(path)));
+            return;
+        }
+
+        std::wstring user = m_username.toStdWString();
+        std::wstring pass = m_password.toStdWString();
+        bool ok = ms_session::SessionManager::getInstance().launchUniversalIsolatedApp(
+            m_wsId, path, L"", user, pass);
+
+        if (!ok) {
+            QMessageBox::critical(this, "Error", "Gagal menjalankan aplikasi. Pastikan service RyzeR sudah berjalan.");
+        }
+    }
+    
+    int m_wsId;
+    QScreen* m_screen;
+    QString m_username;
+    QString m_password;
+    bool m_locked;
+    
+    QFrame* m_bgFrame;
+    QWidget* m_lockWidget;
+    QWidget* m_dashWidget;
+    
+    QLabel* m_lockTime;
+    QLabel* m_lockDate;
+    QLabel* m_dashClock;
+    QLineEdit* m_passEdit;
+    QLabel* m_errLabel;
+};
+
 class MainWindow : public QMainWindow {
     Q_OBJECT
 public:
@@ -195,14 +630,15 @@ public:
         auto* lL = new QVBoxLayout(lF); lL->setContentsMargins(15, 5, 15, 5);
         m_con = new QTextEdit(this); m_con->setReadOnly(true); m_con->setStyleSheet("background: transparent; color: #ff1744; border: none; font-family: 'Consolas'; font-size: 10px;");
         lL->addWidget(m_con); mV->addWidget(lF);
-        setupDash(); setupVis(); setupAppLauncher(); setupLogTab(); setupLic(); setCentralWidget(c); load(); 
-        ms_input::InputManager::registerDevices((HWND)winId());
-        
+        setupDash(); setupVis(); setupAppLauncher(); setupLogTab(); setupSettings(); setupLic(); setCentralWidget(c); load(); 
+        // JANGAN registerDevices di GUI — akan menimpa registrasi service dan mematikan keyboard routing
+
         // Asynchronous initialization to prevent blank screen
         QTimer::singleShot(100, this, [this](){
             detect();
             refreshInv();
-            m_con->append("[SYSTEM] Interface ready. Hardware initialized.");
+            m_con->append("[SYSTEM] Siap. Mapping hardware lalu TERAPKAN PENGATURAN.");
+            m_con->append("[SYSTEM] WS2+ akan tampil layar LOGIN Windows (seperti ASTER).");
         });
 
         auto* tm = new QTimer(this); connect(tm, &QTimer::timeout, this, &MainWindow::updateStats); tm->start(1000);
@@ -215,7 +651,85 @@ private:
     QTabWidget* m_t; QGridLayout* m_inv; QHBoxLayout* m_wsL; QTextEdit* m_con, *m_logView; GraphWidget *m_cpu, *m_ram; QLabel *m_spec, *m_cap;
     QMap<QString, DeviceWidget*> m_devs; QMap<HANDLE, DeviceWidget*> m_hMap; QList<WorkstationZone*> m_zs;
     QSystemTrayIcon* m_trayIcon = nullptr;
+    QCheckBox* m_chkAutostart = nullptr;
+    QVector<QLineEdit*> m_wsUsernames;
+    QVector<QLineEdit*> m_wsPasswords;
     qint64 m_logPos = 0;
+    QList<WorkstationShell*> m_wsShells;
+    
+    QString cleanPath(QString p) {
+        p.replace("\\\\?\\", "").replace("\\\\.\\", "").replace("\\??\\", "").replace("??\\", "");
+        return p.trimmed().toLower();
+    }
+    
+    QScreen* getWorkstationScreen(const QJsonArray& devs) {
+        for (auto devVal : devs) {
+            QString path = devVal.toObject()["path"].toString();
+            if (path.contains("DISPLAY", Qt::CaseInsensitive)) {
+                QString cleanD = cleanPath(path);
+                for (QScreen* s : QGuiApplication::screens()) {
+                    if (cleanPath(s->name()) == cleanD) {
+                        return s;
+                    }
+                }
+            }
+        }
+        return nullptr;
+    }
+    
+    void initializeWorkstationShells() {
+        for (auto* shell : m_wsShells) {
+            if (shell) {
+                shell->close();
+                shell->deleteLater();
+            }
+        }
+        m_wsShells.clear();
+        
+        m_con->append("[SYSTEM] Memindai monitor aktif di Windows...");
+        int count = 1;
+        for (QScreen* s : QGuiApplication::screens()) {
+            m_con->append(QString(" - Monitor #%1: %2 (%3x%4)")
+                .arg(count++)
+                .arg(s->name())
+                .arg(s->geometry().width())
+                .arg(s->geometry().height()));
+        }
+        
+        QFile f(QApplication::applicationDirPath() + "/config.json");
+        if (!f.exists() || !f.open(QIODevice::ReadOnly)) {
+            m_con->append("[ERROR] config.json tidak ditemukan untuk memuat pemetaan monitor.");
+            return;
+        }
+        QJsonObject root = QJsonDocument::fromJson(f.readAll()).object();
+        f.close();
+        
+        QJsonArray zs = root["workstations"].toArray();
+        QJsonArray wsAccounts = root["accounts"].toArray();
+        
+        for (int i = 1; i < zs.size(); ++i) {
+            QJsonObject wsObj = zs[i].toObject();
+            QJsonArray devs = wsObj["devices"].toArray();
+            
+            QScreen* screen = getWorkstationScreen(devs);
+            if (!screen) {
+                m_con->append(QString("[WARNING] WS %1: Monitor tidak terdeteksi atau tidak dipetakan!").arg(i + 1));
+                continue;
+            }
+            
+            QString username = "";
+            QString password = "";
+            if (i < wsAccounts.size()) {
+                QJsonObject acct = wsAccounts[i].toObject();
+                username = acct["username"].toString();
+                password = QString::fromUtf8(QByteArray::fromBase64(acct["password"].toString().toUtf8()));
+            }
+            
+            m_con->append(QString("[SYSTEM] WS %1: Mengunci monitor %2...").arg(i + 1).arg(screen->name()));
+            auto* shell = new WorkstationShell(i + 1, screen, username, password);
+            m_wsShells.append(shell);
+        }
+    }
     void checkService() {
         bool running = false;
         HANDLE hSnapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
@@ -263,6 +777,112 @@ private:
         auto* cL = new QVBoxLayout(card); cL->addWidget(new QLabel("LICENSEE: Sekolah LABS-IT-AL-HAWARI")); 
         auto* st = new QLabel("✓ ACTIVATED"); st->setStyleSheet("color: #4caf50; font-weight: 900; font-size: 20px;"); 
         cL->addWidget(st); v->addWidget(card); v->addStretch(); m_t->addTab(w, "License"); 
+    }
+    void setupSettings() {
+        auto* w = new QWidget();
+        auto* v = new QVBoxLayout(w);
+        v->setContentsMargins(40, 40, 40, 40);
+        v->setSpacing(20);
+
+        auto* title = new QLabel("SYSTEM SETTINGS", w);
+        title->setStyleSheet("font-weight: bold; color: #ff1744; font-size: 18px; margin-bottom: 10px;");
+        v->addWidget(title);
+
+        auto* box = new QFrame(w);
+        box->setStyleSheet("background: #111; border: 1px solid #222; border-radius: 4px;");
+        auto* boxL = new QVBoxLayout(box);
+        boxL->setContentsMargins(25, 25, 25, 25);
+        boxL->setSpacing(15);
+
+        auto* groupTitle = new QLabel("Startup & System Behavior", box);
+        groupTitle->setStyleSheet("font-size: 14px; font-weight: bold; color: white; border: none;");
+        boxL->addWidget(groupTitle);
+
+        m_chkAutostart = new QCheckBox("Jalankan RyzeR MultiSeat otomatis saat Windows dinyalakan (Autostart)", box);
+        m_chkAutostart->setStyleSheet(
+            "QCheckBox { color: #eee; font-size: 13px; spacing: 8px; border: none; }"
+            "QCheckBox:hover { color: #ff1744; }"
+        );
+        connect(m_chkAutostart, &QCheckBox::stateChanged, this, &MainWindow::save);
+        boxL->addWidget(m_chkAutostart);
+
+        auto* note = new QLabel("Catatan: Jika opsi ini aktif, RyzeR Engine dan GUI akan berjalan secara otomatis di latar belakang saat Windows dimulai. Matikan jika Anda mengalami masalah dengan fungsi input (mouse/keyboard) setelah restart.", box);
+        note->setWordWrap(true);
+        note->setStyleSheet("color: #777; font-size: 11px; border: none; line-height: 140%;");
+        boxL->addWidget(note);
+
+        v->addWidget(box);
+
+        // Workstation Windows Accounts panel
+        auto* wsBox = new QFrame(w);
+        wsBox->setStyleSheet("background: #111; border: 1px solid #222; border-radius: 4px;");
+        auto* wsL = new QVBoxLayout(wsBox);
+        wsL->setContentsMargins(25, 25, 25, 25);
+        wsL->setSpacing(15);
+
+        auto* wsTitle = new QLabel("Workstation Windows Accounts (OS-Level Isolation)", wsBox);
+        wsTitle->setStyleSheet("font-size: 14px; font-weight: bold; color: white; border: none;");
+        wsL->addWidget(wsTitle);
+
+        auto* wsDesc = new QLabel("WAJIB untuk WS2-WS4 (seperti ASTER): buat akun Windows lokal terpisah (Ryzer_WS2, Ryzer_WS3, ...) dan isi password di sini. WS1 memakai akun Windows yang sedang login.", wsBox);
+        wsDesc->setStyleSheet("color: #777; font-size: 11px; border: none;");
+        wsDesc->setWordWrap(true);
+        wsL->addWidget(wsDesc);
+
+        auto* grid = new QGridLayout();
+        grid->setSpacing(10);
+        grid->setContentsMargins(0, 10, 0, 0);
+        grid->setColumnStretch(0, 0); // Label "WS X:" (fit to content)
+        grid->setColumnStretch(1, 3); // Username (60% stretch)
+        grid->setColumnStretch(2, 2); // Password (40% stretch)
+
+        for (int i = 0; i < 4; ++i) {
+            auto* lbl = new QLabel(QString("WS %1:").arg(i + 1), wsBox);
+            lbl->setStyleSheet("color: #eee; font-weight: bold; border: none;");
+            
+            auto* editUser = new QLineEdit(wsBox);
+            editUser->setPlaceholderText("Username Windows (e.g. Ryzer_WS1)");
+            editUser->setMinimumWidth(250); // Mencegah teks terpotong saat di-resize mengecil
+            editUser->setStyleSheet("QLineEdit { background: #1a1a1a; color: white; border: 1px solid #333; padding: 6px; } QLineEdit:focus { border: 1px solid #ff1744; }");
+            
+            auto* editPass = new QLineEdit(wsBox);
+            editPass->setEchoMode(QLineEdit::Password);
+            editPass->setPlaceholderText("Password");
+            editPass->setMinimumWidth(160); // Menjaga lebar nyaman input password
+            editPass->setStyleSheet("QLineEdit { background: #1a1a1a; color: white; border: 1px solid #333; padding: 6px; } QLineEdit:focus { border: 1px solid #ff1744; }");
+            
+            connect(editUser, &QLineEdit::textChanged, this, &MainWindow::save);
+            connect(editPass, &QLineEdit::textChanged, this, &MainWindow::save);
+
+            grid->addWidget(lbl, i, 0);
+            grid->addWidget(editUser, i, 1);
+            grid->addWidget(editPass, i, 2);
+
+            m_wsUsernames.append(editUser);
+            m_wsPasswords.append(editPass);
+        }
+        wsL->addLayout(grid);
+        v->addWidget(wsBox);
+
+        auto* controlBox = new QFrame(w);
+        controlBox->setStyleSheet("background: #111; border: 1px solid #222; border-radius: 4px;");
+        auto* ctrlL = new QVBoxLayout(controlBox);
+        ctrlL->setContentsMargins(25, 25, 25, 25);
+        ctrlL->setSpacing(15);
+
+        auto* ctrlTitle = new QLabel("Service Controls", controlBox);
+        ctrlTitle->setStyleSheet("font-size: 14px; font-weight: bold; color: white; border: none;");
+        ctrlL->addWidget(ctrlTitle);
+
+        auto* btnRestartService = new QPushButton("Restart RyzeR Service", controlBox);
+        btnRestartService->setStyleSheet("QPushButton { background: #222; color: #ff1744; border: 1px solid #333; padding: 10px; font-weight: bold; } QPushButton:hover { background: #ff1744; color: white; }");
+        connect(btnRestartService, &QPushButton::clicked, this, &MainWindow::rest);
+        ctrlL->addWidget(btnRestartService);
+
+        v->addWidget(controlBox);
+        v->addStretch();
+
+        m_t->addTab(w, "Settings");
     }
     void syncLogs() {
         QFile f(QApplication::applicationDirPath() + "/logs/multiseat.log");
@@ -362,10 +982,27 @@ private:
             m_con->append(QString("[ERROR] App not found at: %1").arg(QString::fromStdWString(path)));
             return;
         }
-        if (ms_session::SessionManager::getInstance().launchUniversalIsolatedApp(wsId, path)) {
-            m_con->append(QString("[SYSTEM] WS %1: Launched %2 with Isolated Profile.").arg(wsId).arg(QString::fromStdWString(path).section('\\', -1)));
+
+        std::wstring username = L"";
+        std::wstring password = L"";
+        int idx = wsId - 1;
+        if (idx >= 0 && idx < m_wsUsernames.size() && idx < m_wsPasswords.size()) {
+            username = m_wsUsernames[idx]->text().toStdWString();
+            password = m_wsPasswords[idx]->text().toStdWString();
+        }
+
+        if (wsId > 1 && (username.empty() || password.empty())) {
+            QMessageBox::warning(this, "Akun Windows Diperlukan",
+                QString("WS %1 membutuhkan akun Windows terpisah (seperti ASTER).\nIsi username & password di tab Settings.").arg(wsId));
+            return;
+        }
+
+        if (ms_session::SessionManager::getInstance().launchUniversalIsolatedApp(wsId, path, L"", username, password)) {
+            m_con->append(QString("[SYSTEM] WS %1: Launched %2 sebagai user Windows terpisah.")
+                .arg(wsId)
+                .arg(QString::fromStdWString(path).section('\\', -1)));
         } else {
-            m_con->append(QString("[ERROR] Failed to launch isolated app for WS %1").arg(wsId));
+            m_con->append(QString("[ERROR] Gagal meluncurkan aplikasi untuk WS %1. Login seat dulu atau periksa kredensial.").arg(wsId));
         }
     }
 
@@ -434,8 +1071,35 @@ private:
     void onDrop(QString p, WorkstationZone* z) { if(m_devs.contains(p)){ auto* d=m_devs[p]; m_inv->removeWidget(d); z->addDeviceWidget(d); reL(); } }
     void onRel(DeviceWidget* d) { d->setInWorkstation(false); m_inv->addWidget(d); reL(); }
     void reL() { QList<DeviceWidget*> ws; for(int i=0; i<m_inv->count(); ++i){ auto* w=qobject_cast<DeviceWidget*>(m_inv->itemAt(i)->widget()); if(w) ws.append(w); } for(auto* w:ws) m_inv->removeWidget(w); for(int i=0; i<ws.size(); ++i) m_inv->addWidget(ws[i], i/2, i%2); }
-    void onReset() { if(QMessageBox::question(this, "Reset", "Clear all?")==QMessageBox::Yes) for(auto* z:m_zs) z->clearAll(); }
-    void onApp() { save(); rest(); QMessageBox::information(this, "Berhasil", "Pengaturan berhasil diterapkan dan Service dijalankan ulang!"); }
+    void onReset() { 
+        if(QMessageBox::question(this, "Reset", "Clear all?")==QMessageBox::Yes) {
+            for(auto* z:m_zs) z->clearAll(); 
+            save(); 
+            HWND hwndService = FindWindowA("RyzerServiceSink", "InputSink");
+            if (hwndService) {
+                PostMessageA(hwndService, WM_CLOSE, 0, 0);
+                QTimer::singleShot(150, this, [this]() {
+                    QProcess::execute("taskkill /F /IM multiseat_service.exe");
+                    m_con->append("[SYSTEM] Service Stopped & Hardware Restored.");
+                });
+            } else {
+                QProcess::execute("taskkill /F /IM multiseat_service.exe");
+                m_con->append("[SYSTEM] Service Stopped & Hardware Restored.");
+            }
+            QMessageBox::information(this, "Reset Selesai", "Seluruh workstation telah dibersihkan dan Service telah dihentikan (Hardware kembali normal).");
+        }
+    }
+    void onApp() { 
+        save(); 
+        rest(); 
+        QTimer::singleShot(2500, this, &MainWindow::initializeWorkstationShells);
+        QMessageBox::information(this, "Berhasil",
+            "Pengaturan diterapkan!\n\n"
+            "1. Service RyzeR aktif dengan mapping keyboard/mouse per WS.\n"
+            "2. Monitor WS2-WS4 menampilkan layar LOGIN Windows.\n"
+            "3. Buat akun lokal: Ryzer_WS2, Ryzer_WS3, Ryzer_WS4 di Settings.\n"
+            "4. Login di tiap monitor dengan akun Windows masing-masing (seperti ASTER)."); 
+    }
     void save() {
         QJsonObject r; QJsonArray zs; 
         for(int i = 0; i < m_zs.size(); ++i) { 
@@ -452,27 +1116,112 @@ private:
             }
         } 
         r["workstations"]=zs; 
-        QFile f(QApplication::applicationDirPath()+"/config.json"); 
-        if(f.open(QIODevice::WriteOnly)) f.write(QJsonDocument(r).toJson()); 
         
-        // Register for Auto-Start
+        bool enableAutostart = m_chkAutostart && m_chkAutostart->isChecked();
+        r["autostart"] = enableAutostart;
+
+        QJsonArray wsAccounts;
+        for (int i = 0; i < 4; ++i) {
+            QJsonObject acct;
+            if (i < m_wsUsernames.size() && i < m_wsPasswords.size()) {
+                acct["username"] = m_wsUsernames[i]->text();
+                acct["password"] = QString(m_wsPasswords[i]->text().toUtf8().toBase64());
+            } else {
+                acct["username"] = "";
+                acct["password"] = "";
+            }
+            wsAccounts.append(acct);
+        }
+        r["accounts"] = wsAccounts;
+        
+        QFile f(QApplication::applicationDirPath()+"/config.json"); 
+        if(f.open(QIODevice::WriteOnly)) f.write(QJsonDocument(r).toJson());
+
+        HWND hwndService = FindWindowA("RyzerServiceSink", "InputSink");
+        if (hwndService) {
+            PostMessageA(hwndService, WM_RYZER_RELOAD_CONFIG, 0, 0);
+        }
+        
+        // Register/Unregister for Auto-Start
         HKEY k; 
         if(RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_SET_VALUE, &k)==ERROR_SUCCESS) { 
-            // 1. Service (Engine)
-            QString sP = QDir::toNativeSeparators(QApplication::applicationDirPath() + "/multiseat_service.exe"); 
-            std::string p = sP.toStdString(); 
-            RegSetValueExA(k, "RyzeR", 0, REG_SZ, (const BYTE*)p.c_str(), static_cast<DWORD>(p.length() + 1)); 
+            if (enableAutostart) {
+                // 1. Service (Engine)
+                QString sP = QDir::toNativeSeparators(QApplication::applicationDirPath() + "/multiseat_service.exe"); 
+                std::string p = sP.toStdString(); 
+                RegSetValueExA(k, "RyzeR", 0, REG_SZ, (const BYTE*)p.c_str(), static_cast<DWORD>(p.length() + 1)); 
 
-            // 2. GUI (Management - Start to Tray)
-            QString gP = QDir::toNativeSeparators(QApplication::applicationDirPath() + "/multiseat_gui.exe") + " --tray";
-            std::string gpStr = gP.toStdString();
-            RegSetValueExA(k, "RyzeR_GUI", 0, REG_SZ, (const BYTE*)gpStr.c_str(), static_cast<DWORD>(gpStr.length() + 1));
-
+                // 2. GUI (Management - Start to Tray)
+                QString gP = QDir::toNativeSeparators(QApplication::applicationDirPath() + "/multiseat_gui.exe") + " --tray";
+                std::string gpStr = gP.toStdString();
+                RegSetValueExA(k, "RyzeR_GUI", 0, REG_SZ, (const BYTE*)gpStr.c_str(), static_cast<DWORD>(gpStr.length() + 1));
+            } else {
+                RegDeleteValueA(k, "RyzeR");
+                RegDeleteValueA(k, "RyzeR_GUI");
+            }
             RegCloseKey(k); 
         } 
     }
-    void load() { QFile f(QApplication::applicationDirPath()+"/config.json"); if(!f.exists()||!f.open(QIODevice::ReadOnly)) return; QJsonArray zs = QJsonDocument::fromJson(f.readAll()).object()["workstations"].toArray(); for(int i=0; i<zs.size(); ++i) { if(i>=m_zs.size()) addWS(); for(auto d : zs[i].toObject()["devices"].toArray()) onDrop(d.toObject()["path"].toString(), m_zs[i]); } }
-    void rest() { QProcess::execute("taskkill /F /IM multiseat_service.exe"); QTimer::singleShot(850, this, [this](){ QString p=QApplication::applicationDirPath()+"/multiseat_service.exe"; if(QFile::exists(p)) QProcess::startDetached(p); m_con->append("[SYSTEM] Service Reloaded."); }); }
+    void load() {
+        QFile f(QApplication::applicationDirPath() + "/config.json");
+        if (!f.exists() || !f.open(QIODevice::ReadOnly)) return;
+        QJsonObject root = QJsonDocument::fromJson(f.readAll()).object();
+        
+        QJsonArray zs = root["workstations"].toArray();
+        for (int i = 0; i < zs.size(); ++i) {
+            if (i >= m_zs.size()) addWS();
+            for (auto d : zs[i].toObject()["devices"].toArray()) {
+                onDrop(d.toObject()["path"].toString(), m_zs[i]);
+            }
+        }
+        
+        bool autostartVal = root.value("autostart").toBool(false);
+        if (m_chkAutostart) {
+            m_chkAutostart->blockSignals(true);
+            m_chkAutostart->setChecked(autostartVal);
+            m_chkAutostart->blockSignals(false);
+        }
+
+        QJsonArray wsAccounts = root["accounts"].toArray();
+        for (int i = 0; i < 4 && i < wsAccounts.size(); ++i) {
+            QJsonObject acct = wsAccounts[i].toObject();
+            if (i < m_wsUsernames.size()) {
+                m_wsUsernames[i]->blockSignals(true);
+                m_wsUsernames[i]->setText(acct["username"].toString());
+                m_wsUsernames[i]->blockSignals(false);
+            }
+            if (i < m_wsPasswords.size()) {
+                m_wsPasswords[i]->blockSignals(true);
+                QString decodedPass = QString::fromUtf8(QByteArray::fromBase64(acct["password"].toString().toUtf8()));
+                m_wsPasswords[i]->setText(decodedPass);
+                m_wsPasswords[i]->blockSignals(false);
+            }
+        }
+    }
+    void rest() { 
+        HWND hwndService = FindWindowA("RyzerServiceSink", "InputSink");
+        if (hwndService) {
+            PostMessageA(hwndService, WM_CLOSE, 0, 0);
+            QTimer::singleShot(150, this, [this]() {
+                QProcess::execute("taskkill /F /IM multiseat_service.exe");
+            });
+        } else {
+            QProcess::execute("taskkill /F /IM multiseat_service.exe");
+        }
+        QTimer::singleShot(850, this, [this](){ 
+            QString p=QApplication::applicationDirPath()+"/multiseat_service.exe"; 
+            if(QFile::exists(p)) {
+                QProcess::startDetached(p, QStringList() << "--console");
+                m_con->append("[SYSTEM] Service Reloaded.");
+                QTimer::singleShot(1200, this, [this]() {
+                    HWND hwndService = FindWindowA("RyzerServiceSink", "InputSink");
+                    if (hwndService) PostMessageA(hwndService, WM_RYZER_RELOAD_CONFIG, 0, 0);
+                });
+            } else {
+                m_con->append("[ERROR] multiseat_service.exe tidak ada di folder GUI. Build ulang project.");
+            }
+        }); 
+    }
     bool nativeEvent(const QByteArray&, void* msg, qintptr*) override { 
         MSG* m = static_cast<MSG*>(msg); 
         if(m->message == WM_INPUT) { 
